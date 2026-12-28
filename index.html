@@ -853,7 +853,7 @@
       <div class="footer-brand">
         <span lang="en">LinkDrop</span>
         <span aria-hidden="true">•</span>
-        <span class="ltr-inline">v1.1.0</span>
+        <span id="footer-version" class="ltr-inline">v1.1.0</span>
       </div>
       <p data-i18n="footerNote">يعمل محلياً بالكامل على هاتفك • مجاني وبدون إعلانات.</p>
     </div>
@@ -943,10 +943,13 @@
     const metaDesc = document.querySelector('meta[name="description"]');
     const toggleBtn = document.getElementById("lang-toggle");
     const toggleLabel = document.getElementById("lang-toggle-label");
+    const downloadBtn = document.querySelector(".btn-download");
+    const footerVersionEl = document.getElementById("footer-version");
     const i18nNodes = document.querySelectorAll("[data-i18n]");
     const i18nAriaNodes = document.querySelectorAll("[data-i18n-aria]");
 
     let currentLang = "ar";
+    let currentVersion = "1.1.0";
 
     function applyLanguage(lang) {
       const dict = translations[lang] || translations.ar;
@@ -960,7 +963,7 @@
       i18nNodes.forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) {
-          el.textContent = dict[key];
+          el.textContent = dict[key].replaceAll("v1.1.0", `v${currentVersion}`);
         }
       });
 
@@ -976,10 +979,32 @@
       toggleBtn.setAttribute("aria-label", dict.toggleAria);
     }
 
+    async function loadLatestVersion() {
+      try {
+        const response = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data && typeof data.latest_version === "string" && data.latest_version.trim()) {
+          currentVersion = data.latest_version.trim().replace(/^v/i, "");
+          if (downloadBtn) {
+            downloadBtn.setAttribute("download", `LinkDrop-v${currentVersion}.apk`);
+          }
+          if (footerVersionEl) {
+            footerVersionEl.textContent = `v${currentVersion}`;
+          }
+          applyLanguage(currentLang);
+        }
+      } catch {
+        // Keep static fallback version if version.json cannot be fetched
+      }
+    }
+
     toggleBtn.addEventListener("click", () => {
       const nextLang = currentLang === "ar" ? "en" : "ar";
       applyLanguage(nextLang);
     });
+
+    loadLatestVersion();
   </script>
 </body>
 </html>
