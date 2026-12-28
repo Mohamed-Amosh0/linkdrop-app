@@ -1,8 +1,8 @@
 {
-  "latest_version": "1.1.0",
-  "version_code": 2,
+  "latest_version": "1.2.0",
+  "version_code": 3,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
-  "release_notes_en": "• 100% standalone app — no external backend or server setup required.\n• On-device YouTube single video & playlist extraction (1080p, 720p, 480p, and audio-only).\n• Direct on-device Pinterest & MP4 link extraction.\n• Serverless OTA auto-updater powered by GitHub Releases.",
-  "release_notes_ar": "• تطبيق مستقل بالكامل بدون الحاجة لأي خادم خارجي أو إعدادات سيرفر.\n• استخراج مباشر على الجهاز لفيديوهات وقوائم تشغيل يوتيوب (1080p و 720p و 480p وصوت فقط).\n• استخراج مباشر لفيديوهات بينترست وروابط MP4 المباشرة.\n• تحديثات تلقائية عبر الهواء بدون خادم من خلال إصدارات GitHub.",
+  "release_notes_en": "• Universal Smart Link Engine: paste any share text from YouTube, TikTok, Instagram, Facebook, Pinterest, X, or direct media URLs with automatic redirect resolution and tracking-parameter cleanup.\n• Native Gallery Integration: downloaded videos save to Movies/LinkDrop and appear immediately in your phone's Gallery / Photos app while Vault videos stay strictly private.\n• Unified LinkDrop branding in the Home screen header.\n• Clean initial state: removed all pre-populated sample notes so My Notes stays 100% yours.",
+  "release_notes_ar": "• محرك استخراج ذكي شامل: ألصق أي نص مشاركة من يوتيوب وتيك توك وإنستغرام وفيسبوك وبينترست و X أو روابط الوسائط المباشرة مع تتبع التحويلات تلقائياً وتنظيف معلمات التتبع.\n• تكامل المعرض الأصلي: تُحفظ الفيديوهات المنزّلة في Movies/LinkDrop وتظهر فوراً في معرض الصور بالهاتف مع بقاء فيديوهات الخزنة مخفية تماماً.\n• توحيد أيقونة الهوية البصرية لتطبيق LinkDrop في شريط الصفحة الرئيسية.\n• بداية نظيفة: إزالة جميع الملاحظات التجريبية الافتراضية لتظهر ملاحظاتك الخاصة فقط.",
   "force_update": false
 }
