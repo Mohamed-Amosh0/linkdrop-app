@@ -1,0 +1,8 @@
+{
+  "latest_version": "1.1.0",
+  "version_code": 2,
+  "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
+  "release_notes_en": "• 100% standalone app — no external backend or server setup required.\n• On-device YouTube single video & playlist extraction (1080p, 720p, 480p, and audio-only).\n• Direct on-device Pinterest & MP4 link extraction.\n• Serverless OTA auto-updater powered by GitHub Releases.",
+  "release_notes_ar": "• تطبيق مستقل بالكامل بدون الحاجة لأي خادم خارجي أو إعدادات سيرفر.\n• استخراج مباشر على الجهاز لفيديوهات وقوائم تشغيل يوتيوب (1080p و 720p و 480p وصوت فقط).\n• استخراج مباشر لفيديوهات بينترست وروابط MP4 المباشرة.\n• تحديثات تلقائية عبر الهواء بدون خادم من خلال إصدارات GitHub.",
+  "force_update": false
+}
