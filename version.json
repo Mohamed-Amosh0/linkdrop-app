@@ -1,8 +1,12 @@
 {
-  "latest_version": "1.2.0",
-  "version_code": 3,
+  "latest_version": "1.3.0",
+  "version_code": 4,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
-  "release_notes_en": "• Universal Smart Link Engine: paste any share text from YouTube, TikTok, Instagram, Facebook, Pinterest, X, or direct media URLs with automatic redirect resolution and tracking-parameter cleanup.\n• Native Gallery Integration: downloaded videos save to Movies/LinkDrop and appear immediately in your phone's Gallery / Photos app while Vault videos stay strictly private.\n• Unified LinkDrop branding in the Home screen header.\n• Clean initial state: removed all pre-populated sample notes so My Notes stays 100% yours.",
-  "release_notes_ar": "• محرك استخراج ذكي شامل: ألصق أي نص مشاركة من يوتيوب وتيك توك وإنستغرام وفيسبوك وبينترست و X أو روابط الوسائط المباشرة مع تتبع التحويلات تلقائياً وتنظيف معلمات التتبع.\n• تكامل المعرض الأصلي: تُحفظ الفيديوهات المنزّلة في Movies/LinkDrop وتظهر فوراً في معرض الصور بالهاتف مع بقاء فيديوهات الخزنة مخفية تماماً.\n• توحيد أيقونة الهوية البصرية لتطبيق LinkDrop في شريط الصفحة الرئيسية.\n• بداية نظيفة: إزالة جميع الملاحظات التجريبية الافتراضية لتظهر ملاحظاتك الخاصة فقط.",
+  "apk_urls": {
+    "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
+    "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
+  },
+  "release_notes_en": "• Smart One-Time Permissions: essential permissions are requested politely once on first launch, with seamless just-in-time prompts only when needed.\n• Faster OTA Updates: pre-flight install permission check before downloading, instant reuse of already-downloaded APKs without re-downloading, and automatic cleanup of old update files.\n• ~60% Smaller App Size: ABI-split builds with R8 code shrinking download only the lightweight APK matching your device's CPU (~30 MB).",
+  "release_notes_ar": "• إدارة ذكية للأذونات لمرة واحدة: تُطلب الأذونات الأساسية بلطف عند أول تشغيل فقط، مع طلب الإذن الناقص تلقائياً عند الحاجة إليه.\n• تحديثات أسرع داخل التطبيق: التحقق من إذن التثبيت قبل بدء التنزيل، وإعادة استخدام ملف APK المحمّل مسبقاً دون إعادة التنزيل، مع تنظيف تلقائي للإصدارات القديمة.\n• حجم أصغر بنسبة 60%: تقسيم الحزم حسب معالج الجهاز وتقليص الكود (R8) لتنزيل النسخة الخفيفة المناسبة لجهازك فقط (~30 ميغابايت).",
   "force_update": false
 }
