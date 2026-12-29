@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.3.0",
-  "version_code": 4,
+  "latest_version": "1.4.0",
+  "version_code": 5,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Smart One-Time Permissions: essential permissions are requested politely once on first launch, with seamless just-in-time prompts only when needed.\n• Faster OTA Updates: pre-flight install permission check before downloading, instant reuse of already-downloaded APKs without re-downloading, and automatic cleanup of old update files.\n• ~60% Smaller App Size: ABI-split builds with R8 code shrinking download only the lightweight APK matching your device's CPU (~30 MB).",
-  "release_notes_ar": "• إدارة ذكية للأذونات لمرة واحدة: تُطلب الأذونات الأساسية بلطف عند أول تشغيل فقط، مع طلب الإذن الناقص تلقائياً عند الحاجة إليه.\n• تحديثات أسرع داخل التطبيق: التحقق من إذن التثبيت قبل بدء التنزيل، وإعادة استخدام ملف APK المحمّل مسبقاً دون إعادة التنزيل، مع تنظيف تلقائي للإصدارات القديمة.\n• حجم أصغر بنسبة 60%: تقسيم الحزم حسب معالج الجهاز وتقليص الكود (R8) لتنزيل النسخة الخفيفة المناسبة لجهازك فقط (~30 ميغابايت).",
+  "release_notes_en": "• Rock-Solid YouTube, Instagram & Facebook Extraction: full support for YouTube Shorts, youtu.be, live & embed links with multi-client fallback, plus upgraded Instagram Reels/Posts and Facebook share/DASH extractors with clean Arabic & English titles.\n• Blazing-Fast Parallel Fetching & Full Quality Selector: raced 8s extraction with live cancel, dynamic 144p–4K video resolutions with native audio+video muxing, dedicated M4A & MP3 audio options, and exact file sizes.\n• Instant 100% Download Completion: eliminated the 100% 'Calculating...' hang with strict stream flushing, instant Completed transition, and non-blocking Gallery indexing.",
+  "release_notes_ar": "• استخراج فائق الثبات ليوتيوب وإنستغرام وفيسبوك: دعم كامل لروابط YouTube Shorts وyoutu.be والبث المباشر بنظام عملاء متعدد، مع تطوير استخراج ريلز ومنشورات إنستغرام وفيسبوك وعرض العناوين العربية والإنجليزية بوضوح تام.\n• جلب متوازٍ فائق السرعة وكافة الجودات والصوتيات: تسريع جلب الجودات خلال ثوانٍ مع زر إلغاء فوري، وتوفير كافة دقات الفيديو من 144p حتى 4K مع دمج الصوت تلقائياً، وخيارات صوت M4A وMP3 مستقلة مع عرض الحجم الفعلي للملف.\n• إنهاء فوري للتنزيلات عند 100%: القضاء نهائياً على تعليق التنزيل عند 100% والانتقال الفوري إلى المكتملة مع فهرسة سريعة غير معطِّلة في المعرض.",
   "force_update": false
 }
