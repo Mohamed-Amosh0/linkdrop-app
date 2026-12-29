@@ -3,24 +3,25 @@
    - Bilingual AR (RTL) / EN (LTR) persisted in localStorage
    - Dark (#0D0F14) / Light (#F8FAFC) theme toggle persisted in localStorage
    - Dynamic version.json loader with structured + legacy consumer parser
-   - Live GitHub Releases download & in-app update counter (10-min cache)
-   - Collapsible Version History (latest 5 GitHub Releases)
-   - Architecture auto-detection (arm64-v8a) + GitHub asset & local mirror links
+   - Live CORS-safe public download counter (CounterAPI + localStorage fallback)
+   - Direct host-relative APK downloads (./<filename>) resolved from version.json
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const GITHUB_OWNER = 'Mohamed-Amosh0';
-  const GITHUB_REPO = 'LinkDrop';
-  const GITHUB_RELEASES_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases?per_page=100`;
-  const GITHUB_RELEASES_PAGE = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
+  const COUNTER_API_BASE = 'https://api.counterapi.dev/v1/linkdrop-app/downloads';
+  const COUNTER_API_UP = `${COUNTER_API_BASE}/up`;
 
   const STORAGE_LANG = 'linkdrop_lang';
   const STORAGE_THEME = 'linkdrop_theme';
-  const STORAGE_GH_CACHE = 'linkdrop_gh_releases_cache_v2';
-  const STORAGE_LAST_COUNT = 'linkdrop_gh_last_download_total';
-  const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+  const STORAGE_LAST_COUNT = 'linkdrop_download_count_v1';
+
+  const DEFAULT_APK_MAP = {
+    'arm64-v8a': { filename: 'app-arm64-v8a-release.apk', href: './app-arm64-v8a-release.apk' },
+    'armeabi-v7a': { filename: 'app-armeabi-v7a-release.apk', href: './app-armeabi-v7a-release.apk' },
+    universal: { filename: 'app-release.apk', href: './app-release.apk' },
+  };
 
   const COPY = {
     ar: {
@@ -36,9 +37,9 @@
       themeToLightAria: 'التبديل إلى الوضع الفاتح',
       themeToDarkAria: 'التبديل إلى الوضع الداكن',
 
-      downloadsMetric: (num) => `أكثر من ${num} تحميل وتحديث`,
+      downloadsMetric: (num) => `${num} تحميل`,
       downloadsLoading: 'جاري تحميل الإحصائيات…',
-      downloadsUnavailable: 'إصدارات GitHub الرسمية',
+      downloadsUnavailable: 'تحميل مباشر ومجاني',
 
       heroTitle: 'احفظ فيديوهاتك وصوتياتك بهدوء وبدون إعلانات',
       heroSubtitle:
@@ -50,16 +51,22 @@
       abiToggleTitle: 'خيارات المعالج وروابط بديلة',
       abiRecommended: 'موصى به لجهازك',
       abiDownloadBtn: 'تحميل APK',
-      abiMirrorBtn: 'رابط احتياطي',
       abiItems: {
         'arm64-v8a': {
+          label: 'arm64-v8a',
           desc: 'معظم هواتف أندرويد الحديثة (64-بت)',
         },
         'armeabi-v7a': {
+          label: 'armeabi-v7a',
           desc: 'الأجهزة الأقدم (32-بت)',
         },
         x86_64: {
+          label: 'x86_64',
           desc: 'أجهزة x86 والمحاكيات',
+        },
+        universal: {
+          label: 'universal',
+          desc: 'النسخة الشاملة المتوافقة مع جميع الأجهزة',
         },
       },
 
@@ -118,9 +125,9 @@
       whatsNewEmptyFeatures: 'تركيز كامل على تحسين الأداء والاستقرار في هذا الإصدار.',
       whatsNewEmptyFixes: 'تحسينات عامة للاستقرار وسرعة الاستجابة.',
       historySummary: 'سجل الإصدارات السابقة',
-      historyViewGitHub: 'عرض على GitHub',
+      historyCurrentBadge: 'الإصدار الحالي',
       historyLoading: 'جاري تحميل سجل الإصدارات…',
-      historyEmpty: 'يمكنك استعراض جميع الإصدارات السابقة مباشرة عبر صفحة GitHub Releases.',
+      historyEmpty: 'أنت تستعرض أحدث إصدار متاح من LinkDrop.',
 
       /* Install Guide */
       installEyebrow: 'تثبيت مباشر',
@@ -143,11 +150,11 @@
 
       /* Footer & Toast */
       footerNote: 'تطبيق أندرويد مجاني وخالٍ من الإعلانات يعمل مباشرة على جهازك.',
-      footerReleases: 'إصدارات GitHub',
+      footerReleases: 'آخر التحديثات',
       toastTitle: 'بدأ تحميل LinkDrop',
       toastSub: 'افتح الملف بعد اكتمال التنزيل لتثبيته على هاتفك.',
       toastMirrorPrompt: 'لم يبدأ التحميل؟',
-      toastMirrorAction: 'استخدم الرابط الاحتياطي المباشر',
+      toastMirrorAction: 'اضغط هنا لإعادة التحميل المباشر',
       toastCloseAria: 'إغلاق الإشعار',
     },
 
@@ -164,9 +171,9 @@
       themeToLightAria: 'Switch to light mode',
       themeToDarkAria: 'Switch to dark mode',
 
-      downloadsMetric: (num) => `${num}+ Downloads & Updates`,
+      downloadsMetric: (num) => `${num} Downloads`,
       downloadsLoading: 'Loading stats…',
-      downloadsUnavailable: 'Official GitHub Releases',
+      downloadsUnavailable: 'Direct APK Download',
 
       heroTitle: 'Save HD videos & audio, completely ad-free',
       heroSubtitle:
@@ -178,16 +185,22 @@
       abiToggleTitle: 'Other architectures & mirror links',
       abiRecommended: 'Detected',
       abiDownloadBtn: 'Download APK',
-      abiMirrorBtn: 'Mirror',
       abiItems: {
         'arm64-v8a': {
+          label: 'arm64-v8a',
           desc: 'Modern Android phones (64-bit)',
         },
         'armeabi-v7a': {
+          label: 'armeabi-v7a',
           desc: 'Older Android devices (32-bit)',
         },
         x86_64: {
+          label: 'x86_64',
           desc: 'x86 tablets & emulators',
+        },
+        universal: {
+          label: 'universal',
+          desc: 'Universal APK compatible with all devices',
         },
       },
 
@@ -246,9 +259,9 @@
       whatsNewEmptyFeatures: 'This release focuses on performance, reliability, and polish.',
       whatsNewEmptyFixes: 'General stability and responsiveness improvements.',
       historySummary: 'Version History',
-      historyViewGitHub: 'View on GitHub',
+      historyCurrentBadge: 'Current',
       historyLoading: 'Loading version history…',
-      historyEmpty: 'Browse all previous releases directly on GitHub Releases.',
+      historyEmpty: 'You are viewing the latest available LinkDrop release.',
 
       /* Install Guide */
       installEyebrow: 'Direct Install',
@@ -271,11 +284,11 @@
 
       /* Footer & Toast */
       footerNote: 'Free, ad-free Android app running directly on your device.',
-      footerReleases: 'GitHub Releases',
+      footerReleases: 'Release Notes',
       toastTitle: 'LinkDrop download started',
       toastSub: 'Open the downloaded APK file to install it on Android.',
       toastMirrorPrompt: "Didn't start?",
-      toastMirrorAction: 'Use direct mirror link',
+      toastMirrorAction: 'Click here to retry direct download',
       toastCloseAria: 'Dismiss notification',
     },
   };
@@ -288,8 +301,8 @@
     theme: getInitialTheme(),
     version: '1.8.0',
     versionData: null,
+    apkMap: { ...DEFAULT_APK_MAP },
     detectedArch: detectArchitecture(),
-    githubReleases: null,
     totalDownloads: getLastSavedDownloadTotal(),
     downloadsStatus: 'loading', // 'loading' | 'ready' | 'unavailable'
     activeMockupTab: 0,
@@ -496,74 +509,66 @@
     return { features, fixes };
   }
 
-  function parseGitHubReleaseBody(body, lang) {
-    if (!body || typeof body !== 'string') return [];
-    const lines = body
-      .split(/\r?\n/)
-      .map((l) => l.trim())
-      .filter((l) => l && !l.startsWith('<!--') && !/^#{1,4}\s*(full changelog|sha-?256|checksums|assets)/i.test(l))
-      .filter((l) => !/^https?:\/\//i.test(l) && !/^[a-f0-9]{32,64}\s+/i.test(l));
-
-    const results = [];
-    for (const line of lines) {
-      if (/^#{1,4}\s+/.test(line)) continue;
-      const clean = rewriteConsumerLine(line, lang);
-      if (clean && clean.length > 10 && !results.includes(clean)) {
-        results.push(clean);
-      }
-      if (results.length >= 4) break;
-    }
-    return results;
-  }
-
   /* ------------------------------------------------------------------------
-     APK Download URL Resolution (GitHub Release Primary + Local Mirror Fallback)
+     Public APK URL Resolution (Host-Relative ./<filename> from version.json)
   ------------------------------------------------------------------------ */
-  function getMirrorUrl(arch) {
-    const fallbackMap = {
-      'arm64-v8a': './app-arm64-v8a-release.apk',
-      'armeabi-v7a': './app-armeabi-v7a-release.apk',
-      x86_64: './app-release.apk',
-    };
-    return fallbackMap[arch] || './app-release.apk';
+  function extractApkFilename(urlOrPath) {
+    if (typeof urlOrPath !== 'string') return null;
+    const clean = urlOrPath.trim().split(/[?#]/)[0];
+    const filename = clean.split('/').pop();
+    if (!filename || !filename.toLowerCase().endsWith('.apk')) return null;
+    return filename;
   }
 
-  function findGitHubAssetUrl(arch) {
-    const v = state.version;
-    const defaultFilenames = {
-      'arm64-v8a': 'app-arm64-v8a-release.apk',
-      'armeabi-v7a': 'app-armeabi-v7a-release.apk',
-      x86_64: 'app-x86_64-release.apk',
-    };
+  function buildApkMap(versionData) {
+    const map = {};
 
-    if (Array.isArray(state.githubReleases) && state.githubReleases.length > 0) {
-      const targetTag = `v${v}`.toLowerCase();
-      const matchedRelease =
-        state.githubReleases.find((r) => (r.tag_name || '').toLowerCase() === targetTag) ||
-        state.githubReleases[0];
-
-      if (matchedRelease && Array.isArray(matchedRelease.assets)) {
-        const apks = matchedRelease.assets.filter((a) => (a.name || '').toLowerCase().endsWith('.apk'));
-
-        const exact = apks.find((a) => (a.name || '').toLowerCase().includes(arch));
-        if (exact && exact.browser_download_url) return exact.browser_download_url;
-
-        const universal = apks.find((a) => {
-          const n = (a.name || '').toLowerCase();
-          return !n.includes('arm64') && !n.includes('armeabi') && !n.includes('x86');
+    if (versionData && typeof versionData === 'object') {
+      if (versionData.apk_urls && typeof versionData.apk_urls === 'object') {
+        Object.entries(versionData.apk_urls).forEach(([arch, url]) => {
+          const filename = extractApkFilename(url);
+          if (filename) {
+            map[arch] = { filename, href: `./${filename}` };
+          }
         });
-        if (universal && universal.browser_download_url) return universal.browser_download_url;
+      }
 
-        if (apks[0] && apks[0].browser_download_url) return apks[0].browser_download_url;
+      if (typeof versionData.apk_url === 'string' && !map.universal) {
+        const filename = extractApkFilename(versionData.apk_url);
+        if (filename) {
+          map.universal = { filename, href: `./${filename}` };
+        }
       }
     }
 
-    const filename = defaultFilenames[arch] || 'app-release.apk';
-    return `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/v${v}/${filename}`;
+    return Object.keys(map).length > 0 ? map : { ...DEFAULT_APK_MAP };
+  }
+
+  function getPrimaryArch() {
+    if (state.apkMap[state.detectedArch]) return state.detectedArch;
+    if (state.apkMap['arm64-v8a']) return 'arm64-v8a';
+    if (state.apkMap.universal) return 'universal';
+    const keys = Object.keys(state.apkMap);
+    return keys[0] || 'arm64-v8a';
+  }
+
+  function getApkEntry(arch) {
+    if (arch && state.apkMap[arch]) return state.apkMap[arch];
+    const primary = getPrimaryArch();
+    return state.apkMap[primary] || DEFAULT_APK_MAP['arm64-v8a'];
+  }
+
+  function getOrderedArchKeys() {
+    const preferred = ['arm64-v8a', 'armeabi-v7a', 'x86_64', 'universal'];
+    const ordered = preferred.filter((arch) => Boolean(state.apkMap[arch]));
+    Object.keys(state.apkMap).forEach((arch) => {
+      if (!ordered.includes(arch)) ordered.push(arch);
+    });
+    return ordered;
   }
 
   /* ------------------------------------------------------------------------
-     Data Fetching: version.json + GitHub Releases (10-min localStorage cache)
+     Data Fetching: version.json + Public Download Counter (CounterAPI + localStorage)
   ------------------------------------------------------------------------ */
   async function loadVersionJson() {
     try {
@@ -572,90 +577,68 @@
       const data = await res.json();
       if (!data || typeof data !== 'object') return;
       state.versionData = data;
+      state.apkMap = buildApkMap(data);
       if (typeof data.latest_version === 'string' && data.latest_version.trim()) {
         state.version = data.latest_version.trim().replace(/^v/i, '');
       }
       renderDynamicData();
     } catch {
-      // Keep defaults gracefully
+      // Keep verified defaults gracefully
     }
   }
 
-  function processGitHubReleases(releases) {
-    if (!Array.isArray(releases)) return;
-    state.githubReleases = releases;
+  function saveDownloadCount(count) {
+    try {
+      localStorage.setItem(STORAGE_LAST_COUNT, String(count));
+    } catch {}
+  }
 
-    let total = 0;
-    for (const rel of releases) {
-      if (!Array.isArray(rel.assets)) continue;
-      for (const asset of rel.assets) {
-        if ((asset.name || '').toLowerCase().endsWith('.apk')) {
-          total += Number(asset.download_count) || 0;
-        }
+  async function loadDownloadCount() {
+    try {
+      const res = await fetch(COUNTER_API_BASE, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Counter API ${res.status}`);
+      const data = await res.json();
+      const count = Number(data && data.count);
+      if (Number.isFinite(count) && count >= 0) {
+        state.totalDownloads = Math.max(count, state.totalDownloads || 0);
+        state.downloadsStatus = 'ready';
+        saveDownloadCount(state.totalDownloads);
+        renderDownloadCounter();
+        return;
       }
+    } catch {
+      // Graceful fallback to localStorage below
     }
 
-    if (total > 0) {
-      state.totalDownloads = total;
-      state.downloadsStatus = 'ready';
-      try {
-        localStorage.setItem(STORAGE_LAST_COUNT, String(total));
-      } catch {}
-    } else if (state.totalDownloads !== null) {
+    if (state.totalDownloads !== null) {
       state.downloadsStatus = 'ready';
     } else {
       state.downloadsStatus = 'unavailable';
     }
-
-    renderDynamicData();
+    renderDownloadCounter();
   }
 
-  async function loadGitHubReleases() {
-    // 1. Check fresh 10-minute cache
-    try {
-      const cachedRaw = localStorage.getItem(STORAGE_GH_CACHE);
-      if (cachedRaw) {
-        const cached = JSON.parse(cachedRaw);
-        if (cached && Array.isArray(cached.releases) && Date.now() - cached.ts < CACHE_TTL_MS) {
-          processGitHubReleases(cached.releases);
-          return;
-        }
-      }
-    } catch {}
+  function incrementDownloadCounter() {
+    const nextLocal = (state.totalDownloads || 0) + 1;
+    state.totalDownloads = nextLocal;
+    state.downloadsStatus = 'ready';
+    saveDownloadCount(nextLocal);
+    renderDownloadCounter();
 
-    // 2. Fetch live from GitHub Releases API
-    try {
-      const res = await fetch(GITHUB_RELEASES_API, {
-        headers: { Accept: 'application/vnd.github+json' },
+    fetch(COUNTER_API_UP, { method: 'GET', cache: 'no-store', keepalive: true })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const count = Number(data && data.count);
+        if (Number.isFinite(count) && count > 0) {
+          state.totalDownloads = Math.max(count, state.totalDownloads || 0);
+          state.downloadsStatus = 'ready';
+          saveDownloadCount(state.totalDownloads);
+          renderDownloadCounter();
+        }
+      })
+      .catch(() => {
+        // Optimistic localStorage count is already persisted
       });
-      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-      const releases = await res.json();
-      if (Array.isArray(releases)) {
-        try {
-          localStorage.setItem(
-            STORAGE_GH_CACHE,
-            JSON.stringify({ ts: Date.now(), releases })
-          );
-        } catch {}
-        processGitHubReleases(releases);
-        return;
-      }
-    } catch {
-      // Fallback to stale cache if available
-      try {
-        const cachedRaw = localStorage.getItem(STORAGE_GH_CACHE);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (cached && Array.isArray(cached.releases)) {
-            processGitHubReleases(cached.releases);
-            return;
-          }
-        }
-      } catch {}
-
-      state.downloadsStatus = state.totalDownloads !== null ? 'ready' : 'unavailable';
-      renderDynamicData();
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -801,25 +784,34 @@
     setText('footer-version', `v${v}`);
     setText('whats-new-title', t.whatsNewTitle(v));
 
-    // Primary button targets detected architecture on GitHub Releases
+    // Primary button targets detected architecture (defaulting to arm64-v8a) from version.json
+    const primaryArch = getPrimaryArch();
+    const primaryEntry = getApkEntry(primaryArch);
     const primaryBtn = document.getElementById('primary-download-btn');
     if (primaryBtn) {
-      primaryBtn.href = findGitHubAssetUrl(state.detectedArch);
-      primaryBtn.dataset.arch = state.detectedArch;
+      primaryBtn.href = primaryEntry.href;
+      primaryBtn.setAttribute('download', primaryEntry.filename);
+      primaryBtn.dataset.arch = primaryArch;
     }
 
-    // Update toast fallback mirror link
+    // Update toast fallback direct link
     const toastMirror = document.getElementById('toast-mirror-link');
     if (toastMirror) {
-      toastMirror.href = getMirrorUrl(state.detectedArch);
+      toastMirror.href = primaryEntry.href;
+      toastMirror.setAttribute('download', primaryEntry.filename);
     }
 
-    // Render expandable ABI rows
+    // Render expandable ABI rows strictly from verified version.json APK entries
     const abiList = document.getElementById('abi-list');
     if (!abiList) return;
     abiList.textContent = '';
 
-    ['arm64-v8a', 'armeabi-v7a', 'x86_64'].forEach((arch) => {
+    getOrderedArchKeys().forEach((arch) => {
+      const entry = state.apkMap[arch];
+      if (!entry) return;
+
+      const meta = t.abiItems[arch] || { label: arch, desc: entry.filename };
+
       const row = document.createElement('div');
       row.className = 'abi-row';
 
@@ -831,10 +823,10 @@
 
       const codeSpan = document.createElement('span');
       codeSpan.className = 'ltr-inline';
-      codeSpan.textContent = arch;
+      codeSpan.textContent = meta.label || arch;
       nameRow.appendChild(codeSpan);
 
-      if (arch === state.detectedArch) {
+      if (arch === primaryArch) {
         const rec = document.createElement('span');
         rec.className = 'abi-recommended';
         rec.textContent = t.abiRecommended;
@@ -843,7 +835,7 @@
 
       const desc = document.createElement('span');
       desc.className = 'abi-desc';
-      desc.textContent = t.abiItems[arch].desc;
+      desc.textContent = meta.desc;
 
       info.appendChild(nameRow);
       info.appendChild(desc);
@@ -851,20 +843,17 @@
       const actions = document.createElement('div');
       actions.className = 'abi-actions';
 
-      const ghLink = document.createElement('a');
-      ghLink.className = 'abi-download-link';
-      ghLink.href = findGitHubAssetUrl(arch);
-      ghLink.textContent = t.abiDownloadBtn;
-      ghLink.addEventListener('click', () => showDownloadToast(arch));
+      const downloadLink = document.createElement('a');
+      downloadLink.className = 'abi-download-link';
+      downloadLink.href = entry.href;
+      downloadLink.setAttribute('download', entry.filename);
+      downloadLink.textContent = t.abiDownloadBtn;
+      downloadLink.addEventListener('click', () => {
+        incrementDownloadCounter();
+        showDownloadToast(arch);
+      });
 
-      const mirrorLink = document.createElement('a');
-      mirrorLink.className = 'abi-mirror-link';
-      mirrorLink.href = getMirrorUrl(arch);
-      mirrorLink.setAttribute('download', `LinkDrop-v${v}-${arch}.apk`);
-      mirrorLink.textContent = t.abiMirrorBtn;
-
-      actions.appendChild(ghLink);
-      actions.appendChild(mirrorLink);
+      actions.appendChild(downloadLink);
 
       row.appendChild(info);
       row.appendChild(actions);
@@ -935,16 +924,28 @@
 
     container.textContent = '';
 
-    if (!state.githubReleases) {
-      const p = document.createElement('p');
-      p.className = 'history-empty';
-      p.textContent = state.downloadsStatus === 'loading' ? t.historyLoading : t.historyEmpty;
-      container.appendChild(p);
-      return;
-    }
+    const historyItems =
+      state.versionData && Array.isArray(state.versionData.history)
+        ? state.versionData.history
+        : [];
 
-    const recent = state.githubReleases.slice(0, 5);
-    if (recent.length === 0) {
+    const entries =
+      historyItems.length > 0
+        ? historyItems
+        : state.versionData
+          ? [
+              {
+                version: `v${state.version}`,
+                isCurrent: true,
+                notes: [
+                  ...parseWhatsNew(state.versionData, state.lang).features,
+                  ...parseWhatsNew(state.versionData, state.lang).fixes,
+                ],
+              },
+            ]
+          : [];
+
+    if (entries.length === 0) {
       const p = document.createElement('p');
       p.className = 'history-empty';
       p.textContent = t.historyEmpty;
@@ -952,7 +953,7 @@
       return;
     }
 
-    recent.forEach((rel) => {
+    entries.slice(0, 5).forEach((rel) => {
       const entry = document.createElement('article');
       entry.className = 'history-entry';
 
@@ -961,40 +962,44 @@
 
       const ver = document.createElement('span');
       ver.className = 'history-version ltr-inline';
-      ver.textContent = rel.tag_name || rel.name || '';
+      ver.textContent = rel.version || '';
 
       const metaRight = document.createElement('div');
       metaRight.className = 'release-meta';
 
-      const dateStr = formatDate(rel.published_at, state.lang);
-      if (dateStr) {
-        const dateEl = document.createElement('span');
-        dateEl.className = 'history-date';
-        dateEl.textContent = dateStr;
-        metaRight.appendChild(dateEl);
-      }
-
-      if (rel.html_url) {
-        const link = document.createElement('a');
-        link.className = 'inline-link';
-        link.href = rel.html_url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = t.historyViewGitHub;
-        metaRight.appendChild(link);
+      if (rel.date) {
+        const dateStr = formatDate(rel.date, state.lang);
+        if (dateStr) {
+          const dateEl = document.createElement('span');
+          dateEl.className = 'history-date';
+          dateEl.textContent = dateStr;
+          metaRight.appendChild(dateEl);
+        }
+      } else if (rel.isCurrent) {
+        const badge = document.createElement('span');
+        badge.className = 'abi-recommended';
+        badge.textContent = t.historyCurrentBadge;
+        metaRight.appendChild(badge);
       }
 
       header.appendChild(ver);
       header.appendChild(metaRight);
       entry.appendChild(header);
 
-      const bullets = parseGitHubReleaseBody(rel.body, state.lang);
-      if (bullets.length > 0) {
+      const notesList = Array.isArray(rel.notes)
+        ? rel.notes
+        : rel.notes && Array.isArray(rel.notes[state.lang])
+          ? rel.notes[state.lang]
+          : [];
+
+      if (notesList.length > 0) {
         const ul = document.createElement('ul');
         ul.className = 'history-notes';
-        bullets.forEach((line) => {
+        notesList.forEach((line) => {
+          const clean = rewriteConsumerLine(line, state.lang);
+          if (!clean) return;
           const li = document.createElement('li');
-          li.textContent = line;
+          li.textContent = clean;
           ul.appendChild(li);
         });
         entry.appendChild(ul);
@@ -1046,9 +1051,9 @@
     const toast = document.getElementById('download-toast');
     const mirror = document.getElementById('toast-mirror-link');
     if (mirror) {
-      const resolvedArch = arch || state.detectedArch;
-      mirror.href = getMirrorUrl(resolvedArch);
-      mirror.setAttribute('download', `LinkDrop-v${state.version}-${resolvedArch}.apk`);
+      const entry = getApkEntry(arch || getPrimaryArch());
+      mirror.href = entry.href;
+      mirror.setAttribute('download', entry.filename);
     }
     if (!toast) return;
     toast.hidden = false;
@@ -1093,7 +1098,15 @@
     const primaryDownloadBtn = document.getElementById('primary-download-btn');
     if (primaryDownloadBtn) {
       primaryDownloadBtn.addEventListener('click', () => {
-        showDownloadToast(state.detectedArch);
+        incrementDownloadCounter();
+        showDownloadToast(primaryDownloadBtn.dataset.arch || getPrimaryArch());
+      });
+    }
+
+    const toastMirrorLink = document.getElementById('toast-mirror-link');
+    if (toastMirrorLink) {
+      toastMirrorLink.addEventListener('click', () => {
+        incrementDownloadCounter();
       });
     }
 
@@ -1120,18 +1133,13 @@
       phoneSaveBtn.addEventListener('click', () => setMockupTab(1));
     }
 
-    const footerReleases = document.getElementById('footer-releases-link');
-    if (footerReleases) {
-      footerReleases.href = GITHUB_RELEASES_PAGE;
-    }
-
     setMockupTab(0);
     setMockupQuality('1080p');
     renderAll();
 
     // Load live dynamic data in parallel
     loadVersionJson();
-    loadGitHubReleases();
+    loadDownloadCount();
   }
 
   if (document.readyState === 'loading') {
