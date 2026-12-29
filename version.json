@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.7.0",
-  "version_code": 8,
+  "latest_version": "1.7.1",
+  "version_code": 9,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Fixed YouTube HTTP 403 Download Errors at 0%: Every extracted YouTube format now carries the exact User-Agent of the winning InnerTube client (without conflicting browser Origin/Referer headers) across video, audio, and Range resume requests, with automatic alternate-client retry if a stream returns HTTP 403.\n• Fixed YouTube Playlists Showing 'No Playable Videos Found': Improved playlistVideoRenderer & lockupViewModel extraction plus a fast, zero-bot-check Atom/RSS feed fallback so public playlists always load their full video list immediately.\n• Cleaner Instagram Reel Titles: Automatically filters out placeholder error titles such as 'Page Not Found', 'Not Found', 'Error', and 'Login' so saved Reels always use clean titles.",
-  "release_notes_ar": "• إصلاح خطأ YouTube HTTP 403 عند 0% أثناء التنزيل: يحمل كل تنسيق يوتيوب مستخرج الآن نفس الـ User-Agent المطابق لعميل InnerTube الناجح (دون ترويسات Origin/Referer المتعارضة) في طلبات الفيديو والصوت واستئناف Range، مع إعادة محاولة تلقائية عبر عميل بديل عند حدوث خطأ 403.\n• إصلاح قوائم تشغيل يوتيوب التي كانت تعرض «لم يتم العثور على فيديوهات قابلة للتشغيل»: تحسين استخراج playlistVideoRenderer وlockupViewModel مع مسار احتياطي سريع عبر خلاصة Atom/RSS العامة لضمان تحميل فيديوهات القوائم العامة فوراً.\n• عناوين أنظف لمقاطع إنستغرام Reels: تصفية تلقائية لعناوين الأخطاء المؤقتة مثل «Page Not Found» و«Not Found» و«Error» و«Login» لضمان حفظ المقاطع بعناوين سليمة.",
+  "release_notes_en": "• Fixed YouTube Downloads Failing at 0% (video_unavailable): Added automatic YouTube visitorData (X-Goog-Visitor-Id) fetching & caching from sw.js_data/visitor_id, verified ANDROID_VR/IOS/TVHTML5 InnerTube client probing, and a Range: bytes=0-1 stream verification gate that automatically falls through to the next working client on HTTP 403.\n• Faster & More Reliable Single-Video & Playlist Downloads: Single-video downloads use the already-verified stream URLs and exact client headers directly without redundant re-fetches (only re-fetching on HTTP 403/410), with detailed InnerTube playabilityStatus reporting.",
+  "release_notes_ar": "• إصلاح فشل تنزيلات يوتيوب عند 0% (video_unavailable): إضافة جلب وتخزين مؤقت لمعرّف visitorData (X-Goog-Visitor-Id) تلقائياً من sw.js_data/visitor_id، وفحص عملاء InnerTube المعتمدين (ANDROID_VR وIOS وTVHTML5) مع بوابة تحقق عبر طلب Range: bytes=0-1 للانتقال تلقائياً إلى العميل التالي عند حدوث خطأ HTTP 403.\n• تنزيل أسرع وأكثر استقراراً للفيديوهات الفردية وقوائم التشغيل: تستخدم الفيديوهات الفردية روابط البث المتحقَّق منها وترويسات العميل المطابقة مباشرة دون إعادة جلب غير ضرورية (ولا تعيد الجلب إلا عند HTTP 403/410) مع عرض حالة playabilityStatus الفعلية عند الخطأ.",
   "force_update": false
 }
