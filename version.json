@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.7.3",
-  "version_code": 11,
+  "latest_version": "1.7.4",
+  "version_code": 12,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Permanent YouTube Fix (No More Calculating... or HTTP 403): Added PO-token-exempt VISIONOS and WEB_EMBEDDED_PLAYER InnerTube clients with mandatory head + tail HTTP Range verification, upgraded youtube_explode_dart (^3.1.0) multi-client fallback, and implemented bounded 1 MB chunked HTTP Range downloads for all googlevideo.com streams.\n• Permanent Instagram /p/ Post & Photo-With-Music Fix: Added multi-source extraction (Web GraphQL, mobile media info API, and embed HTML) returning videos, attached music tracks (Audio • M4A / MP3), and high-resolution photos (HD Photo • JPG) saved cleanly to Pictures without photo-only rejection errors.",
-  "release_notes_ar": "• إصلاح دائم لتنزيلات يوتيوب (إنهاء تعلّق «جاري الحساب...» وخطأ HTTP 403): إضافة عملاء InnerTube المعفيين من رمز PO (VISIONOS وWEB_EMBEDDED_PLAYER) مع فحص إجباري لبداية ونهاية الملف عبر HTTP Range، وتحديث احتياطي youtube_explode_dart (^3.1.0)، وتنزيل جميع بثوث googlevideo.com بمقاطع HTTP Range محددة بحجم 1 ميجابايت.\n• إصلاح دائم لمنشورات إنستغرام (/p/) والصور المصحوبة بموسيقى: إضافة استخراج متعدد المصادر (Web GraphQL وواجهة إنستغرام للموبايل وتضمين HTML) لاستخراج الفيديوهات والموسيقى المرفقة (Audio • M4A / MP3) والصور عالية الدقة (HD Photo • JPG) وحفظها مباشرة في الصور دون أخطاء رفض الصور.",
+  "release_notes_en": "• Smooth 60fps Video Playback (Zero Stutter): Strictly prioritized hardware-accelerated H.264 (avc1) + AAC (mp4a) streams over software-decoded AV1/VP9/Opus across YouTube and Instagram Reels, and resolved Instagram /p/ and Reel format sheets immediately without blocking on unknown file-size probes.\n• Exact Chunked Byte-Offset & Clean DASH Muxing: Enforced exact offset += bytesReceived tracking with final file-size verification in the chunked downloader, preserved strictly monotonic interleaved MediaMuxer timestamps with proper keyframe flags, and isolated VideoPlayerScreen seek-bar updates inside ValueListenableBuilder for silky-smooth playback.",
+  "release_notes_ar": "• تشغيل فيديو سلس 60 إطار/ثانية (إنهاء التقطيع): إعطاء أولوية صارمة لبثوث H.264 (avc1) وAAC (mp4a) المدعومة بتسريع العتاد بدلاً من AV1 وVP9 وOpus على يوتيوب وريلز إنستغرام، وإظهار خيارات الجودة لمنشورات وريلز إنستغرام فوراً دون تعليق عند «جاري جلب الفيديو...».\n• تتبع دقيق لإزاحة البايتات ودمج DASH نظيف: تتبع دقيق لكل بايت مستلم (offset += bytesReceived) مع التحقق من الحجم النهائي للملف، والحفاظ على الطوابع الزمنية التصاعدية والمتداخلة بدقة في MediaMuxer، وعزل تحديث شريط التقدم والوقت داخل ValueListenableBuilder لتشغيل فائق السلاسة.",
   "force_update": false
 }
