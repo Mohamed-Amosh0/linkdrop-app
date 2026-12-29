@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.5.0",
-  "version_code": 6,
+  "latest_version": "1.6.0",
+  "version_code": 7,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Fixed 97%–100% Download Failures: safe cross-partition file saves (zero EXDEV errors), Arabic/Unicode filename sanitization, automatic HTTP Range resume on late disconnects, and automatic progressive fallback if DASH muxing fails.\n• Faster, Reliable YouTube Extraction: parallel client racing (Android VR, iOS, Android) with an 18s mobile-friendly timeout and zero blocking Content-Length probes.\n• Instant OTA Update Detection & Better Error Clarity: cache-busted update checks, cleaner failure reasons in Downloads, and improved 15-platform edge-case handling (live streams, login walls, geo-blocks, image-only posts).",
-  "release_notes_ar": "• إصلاح فشل التنزيلات عند 97%–100%: نقل آمن للملفات بين أقسام التخزين دون أخطاء، وتنقية أسماء الملفات العربية، واستئناف تلقائي عبر HTTP Range عند انقطاع الاتصال، وتراجع تلقائي للبث المدمج لضمان الصوت والصورة.\n• تسريع وثبات استخراج يوتيوب: سباق متوازٍ للعملاء بمهلة 18 ثانية مناسبة لشبكات الجوال دون أي فحوصات حجم معطّلة.\n• اكتشاف فوري للتحديثات وتوضيح الأخطاء: منع التخزين المؤقت عند فحص التحديثات، وعرض سبب الخطأ الحقيقي في شاشة التنزيلات، وتحسين معالجة البث المباشر والمنشورات الخاصة والصور فقط.",
+  "release_notes_en": "• Full DASH Video + Audio Pairing & On-Device MP4 Muxing: All qualities (360p, 480p, 720p, 1080p, 1440p, 4K) across YouTube, Facebook, Instagram, and Reddit now appear normally, display combined video+audio sizes, and automatically mux into a single playable MP4 with audio via native Android MediaMuxer (zero FFmpeg bloat).\n• Fixed YouTube False 'Private or Login-Protected' Error: Public YouTube Shorts, youtu.be, and watch links now prioritize bot-check-resistant InnerTube clients (ANDROID_VR, TVHTML5_SIMPLY_EMBEDDED_PLAYER, iOS, MWEB).\n• Fixed YouTube Playlists Showing 'No Playable Videos Found': Direct InnerTube browse + ytInitialData parsing now lists all playlist videos with titles, thumbnails, and batch quality + audio muxing.",
+  "release_notes_ar": "• دمج تلقائي كامل للفيديو والصوت (DASH) على الجهاز: تظهر الآن جميع الجودات (360p، 480p، 720p، 1080p، 1440p، 4K) في يوتيوب وفيسبوك وإنستغرام وريديت بشكل طبيعي مع الحجم الإجمالي (فيديو + صوت) ويتم دمجها تلقائياً في ملف MP4 واحد بصوت كامل عبر MediaMuxer الأصلي لأندرويد دون أي تضخم في حجم التطبيق.\n• إصلاح خطأ يوتيوب الخاطئ «خاص أو يتطلب تسجيل الدخول»: تعتمد روابط يوتيوب العامة وShorts الآن على عملاء InnerTube المقاومين لفحص البوت (ANDROID_VR وTVHTML5_SIMPLY_EMBEDDED_PLAYER وiOS وMWEB).\n• إصلاح قوائم تشغيل يوتيوب التي كانت تعرض «لم يتم العثور على فيديوهات قابلة للتشغيل»: استخراج مباشر عبر InnerTube browse وytInitialData يعرض جميع فيديوهات القائمة فوراً مع التنزيل الجماعي والدمج الصوتي.",
   "force_update": false
 }
