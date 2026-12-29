@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.6.0",
-  "version_code": 7,
+  "latest_version": "1.7.0",
+  "version_code": 8,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Full DASH Video + Audio Pairing & On-Device MP4 Muxing: All qualities (360p, 480p, 720p, 1080p, 1440p, 4K) across YouTube, Facebook, Instagram, and Reddit now appear normally, display combined video+audio sizes, and automatically mux into a single playable MP4 with audio via native Android MediaMuxer (zero FFmpeg bloat).\n• Fixed YouTube False 'Private or Login-Protected' Error: Public YouTube Shorts, youtu.be, and watch links now prioritize bot-check-resistant InnerTube clients (ANDROID_VR, TVHTML5_SIMPLY_EMBEDDED_PLAYER, iOS, MWEB).\n• Fixed YouTube Playlists Showing 'No Playable Videos Found': Direct InnerTube browse + ytInitialData parsing now lists all playlist videos with titles, thumbnails, and batch quality + audio muxing.",
-  "release_notes_ar": "• دمج تلقائي كامل للفيديو والصوت (DASH) على الجهاز: تظهر الآن جميع الجودات (360p، 480p، 720p، 1080p، 1440p، 4K) في يوتيوب وفيسبوك وإنستغرام وريديت بشكل طبيعي مع الحجم الإجمالي (فيديو + صوت) ويتم دمجها تلقائياً في ملف MP4 واحد بصوت كامل عبر MediaMuxer الأصلي لأندرويد دون أي تضخم في حجم التطبيق.\n• إصلاح خطأ يوتيوب الخاطئ «خاص أو يتطلب تسجيل الدخول»: تعتمد روابط يوتيوب العامة وShorts الآن على عملاء InnerTube المقاومين لفحص البوت (ANDROID_VR وTVHTML5_SIMPLY_EMBEDDED_PLAYER وiOS وMWEB).\n• إصلاح قوائم تشغيل يوتيوب التي كانت تعرض «لم يتم العثور على فيديوهات قابلة للتشغيل»: استخراج مباشر عبر InnerTube browse وytInitialData يعرض جميع فيديوهات القائمة فوراً مع التنزيل الجماعي والدمج الصوتي.",
+  "release_notes_en": "• Fixed YouTube HTTP 403 Download Errors at 0%: Every extracted YouTube format now carries the exact User-Agent of the winning InnerTube client (without conflicting browser Origin/Referer headers) across video, audio, and Range resume requests, with automatic alternate-client retry if a stream returns HTTP 403.\n• Fixed YouTube Playlists Showing 'No Playable Videos Found': Improved playlistVideoRenderer & lockupViewModel extraction plus a fast, zero-bot-check Atom/RSS feed fallback so public playlists always load their full video list immediately.\n• Cleaner Instagram Reel Titles: Automatically filters out placeholder error titles such as 'Page Not Found', 'Not Found', 'Error', and 'Login' so saved Reels always use clean titles.",
+  "release_notes_ar": "• إصلاح خطأ YouTube HTTP 403 عند 0% أثناء التنزيل: يحمل كل تنسيق يوتيوب مستخرج الآن نفس الـ User-Agent المطابق لعميل InnerTube الناجح (دون ترويسات Origin/Referer المتعارضة) في طلبات الفيديو والصوت واستئناف Range، مع إعادة محاولة تلقائية عبر عميل بديل عند حدوث خطأ 403.\n• إصلاح قوائم تشغيل يوتيوب التي كانت تعرض «لم يتم العثور على فيديوهات قابلة للتشغيل»: تحسين استخراج playlistVideoRenderer وlockupViewModel مع مسار احتياطي سريع عبر خلاصة Atom/RSS العامة لضمان تحميل فيديوهات القوائم العامة فوراً.\n• عناوين أنظف لمقاطع إنستغرام Reels: تصفية تلقائية لعناوين الأخطاء المؤقتة مثل «Page Not Found» و«Not Found» و«Error» و«Login» لضمان حفظ المقاطع بعناوين سليمة.",
   "force_update": false
 }
