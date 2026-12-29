@@ -1,12 +1,40 @@
 {
-  "latest_version": "1.8.1",
-  "version_code": 14,
+  "latest_version": "1.8.2",
+  "version_code": 15,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Lossless YouTube fMP4->MP4 Remuxer (Zero Stutter Across All Qualities): Replaced Android MediaMuxer for YouTube DASH downloads with a two-pass streaming ISO-BMFF remuxer that preserves exact H.264 B-frame composition timestamps (ctts) and A/V sync (edts/elst), alongside direct progressive itag 18 downloads for 360p.\n• Instagram /p/ Photo-With-Music Real MP4 Fix: Deep audio stream extraction and HTML/size validation paired with a rewritten native hardware Surface MediaCodec + MediaMuxer pipeline that guarantees real video duration and working audio verified via MediaMetadataRetriever.\n• Splash Screen Polish: Full-screen 100% opaque #0D0F14 background preventing Home bleed-through, official LinkDrop brand logo, and crisp horizontal/vertical centering with dynamic v1.8.1 badge.",
-  "release_notes_ar": "• مُدمج fMP4 إلى MP4 بدون فقدان ليوتيوب (تشغيل سلس بدون تقطيع لجميع الجودات): استبدال MediaMuxer الأصلي لتنزيلات YouTube DASH بمُدمج ISO-BMFF متدفق يحافظ بدقة على طوابع عرض إطارات B-frames (ctts) ومزامنة الصوت والصورة (edts/elst)، مع تنزيل مباشر لـ itag 18 لدقة 360p.\n• إصلاح تحويل صور إنستغرام مع الموسيقى (/p/) إلى MP4 حقيقي: استخراج عميق لرابط الصوت والتحقق من صحة الملفات مع إعادة كتابة محرك MediaCodec Surface + MediaMuxer الأصلي لضمان مدة فيديو حقيقية وصوت يعمل بشكل سليم.\n• تحسين شاشة البداية: خلفية معتمة بالكامل بلون #0D0F14 لمنع ظهور الشاشة الرئيسية خلفها، شعار LinkDrop الرسمي، وتوسيط كامل مع شارة الإصدار v1.8.1.",
+  "features": {
+    "en": [
+      "Reliable background downloads that keep running smoothly even when you switch apps or lock your screen, with live progress and speed in your notification bar.",
+      "Instant switch to the Downloads screen the moment a download starts so you can watch live progress right away.",
+      "Universal Share to LinkDrop support across Instagram, TikTok, Facebook, X, Chrome, and YouTube—even when shared links include captions."
+    ],
+    "ar": [
+      "تنزيلات موثوقة في الخلفية تستمر بسلاسة حتى عند التبديل بين التطبيقات أو قفل الشاشة، مع عرض التقدم والسرعة مباشرة في الإشعارات.",
+      "الانتقال التلقائي والفوري إلى شاشة التنزيلات بمجرد بدء أي تنزيل لمتابعة التقدم والسرعة مباشرة.",
+      "دعم شامل لميزة المشاركة إلى LinkDrop من إنستغرام وتيك توك وفيسبوك وإكس وكروم ويوتيوب، حتى مع النصوص المرفقة بالروابط."
+    ]
+  },
+  "fixes": {
+    "en": [
+      "Fixed the in-app updater so it always detects your current installed version accurately and never shows outdated update prompts.",
+      "Automatically cleans up old downloaded installer files once you are already on the latest version.",
+      "Preserved smooth stutter-free YouTube video playback, Instagram photo-with-music video exports, and the clean dark launch screen."
+    ],
+    "ar": [
+      "إصلاح فحص التحديثات داخل التطبيق ليتعرف دائماً على الإصدار المثبت بدقة ولا يعرض إشعارات تحديث قديمة.",
+      "حذف ملفات التحديث السابقة تلقائياً فور تثبيت أحدث إصدار.",
+      "الحفاظ على التشغيل السلس لفيديوهات يوتيوب بدون تقطيع، وتصدير صور إنستغرام مع الموسيقى كفيديو، وشاشة البداية الداكنة الأنيقة."
+    ]
+  },
+  "release_notes": {
+    "en": "• Reliable background downloads with live progress notifications when you switch apps or lock your screen.\n• Instant auto-switch to the Downloads tab as soon as a download starts.\n• Universal Share to LinkDrop across Instagram, TikTok, Facebook, X, Chrome, and YouTube.\n• Fixed in-app update version detection and automatic cleanup of old update files.",
+    "ar": "• تنزيلات موثوقة في الخلفية مع إشعارات تقدم مباشرة حتى عند الخروج من التطبيق أو قفل الشاشة.\n• انتقال فوري تلقائي إلى تبويب التنزيلات فور بدء التنزيل.\n• دعم شامل للمشاركة إلى LinkDrop من إنستغرام وتيك توك وفيسبوك وإكس وكروم ويوتيوب.\n• إصلاح اكتشاف الإصدار الحالي في التحديثات وحذف ملفات التحديث القديمة تلقائياً."
+  },
+  "release_notes_en": "• Reliable background downloads with live progress notifications when you switch apps or lock your screen.\n• Instant auto-switch to the Downloads tab as soon as a download starts.\n• Universal Share to LinkDrop across Instagram, TikTok, Facebook, X, Chrome, and YouTube.\n• Fixed in-app update version detection and automatic cleanup of old update files.",
+  "release_notes_ar": "• تنزيلات موثوقة في الخلفية مع إشعارات تقدم مباشرة حتى عند الخروج من التطبيق أو قفل الشاشة.\n• انتقال فوري تلقائي إلى تبويب التنزيلات فور بدء التنزيل.\n• دعم شامل للمشاركة إلى LinkDrop من إنستغرام وتيك توك وفيسبوك وإكس وكروم ويوتيوب.\n• إصلاح اكتشاف الإصدار الحالي في التحديثات وحذف ملفات التحديث القديمة تلقائياً.",
   "force_update": false
 }
