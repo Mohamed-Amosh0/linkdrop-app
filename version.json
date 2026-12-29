@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.7.1",
-  "version_code": 9,
+  "latest_version": "1.7.2",
+  "version_code": 10,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Fixed YouTube Downloads Failing at 0% (video_unavailable): Added automatic YouTube visitorData (X-Goog-Visitor-Id) fetching & caching from sw.js_data/visitor_id, verified ANDROID_VR/IOS/TVHTML5 InnerTube client probing, and a Range: bytes=0-1 stream verification gate that automatically falls through to the next working client on HTTP 403.\n• Faster & More Reliable Single-Video & Playlist Downloads: Single-video downloads use the already-verified stream URLs and exact client headers directly without redundant re-fetches (only re-fetching on HTTP 403/410), with detailed InnerTube playabilityStatus reporting.",
-  "release_notes_ar": "• إصلاح فشل تنزيلات يوتيوب عند 0% (video_unavailable): إضافة جلب وتخزين مؤقت لمعرّف visitorData (X-Goog-Visitor-Id) تلقائياً من sw.js_data/visitor_id، وفحص عملاء InnerTube المعتمدين (ANDROID_VR وIOS وTVHTML5) مع بوابة تحقق عبر طلب Range: bytes=0-1 للانتقال تلقائياً إلى العميل التالي عند حدوث خطأ HTTP 403.\n• تنزيل أسرع وأكثر استقراراً للفيديوهات الفردية وقوائم التشغيل: تستخدم الفيديوهات الفردية روابط البث المتحقَّق منها وترويسات العميل المطابقة مباشرة دون إعادة جلب غير ضرورية (ولا تعيد الجلب إلا عند HTTP 403/410) مع عرض حالة playabilityStatus الفعلية عند الخطأ.",
+  "release_notes_en": "• Fixed YouTube \"Calculating...\" & HTTP 403 Download Failures: Eliminated HEAD requests to googlevideo.com in favor of GET Range: bytes=0-1 size probing, preserved the exact ANDROID_VR/IOS/ANDROID client User-Agent across size probes and DASH video+audio streams, and stripped conflicting browser Referer/Origin headers.\n• Fixed Instagram /p/ Photo-With-Music & Carousel Extraction: Added layered parsing for window.__additionalDataLoaded, gql_data, carousel_media, and edge_sidecar_to_children plus automatic shortcode-to-media_id fallback via Instagram's mobile media info API, exposing attached music tracks as downloadable M4A & MP3 audio.",
+  "release_notes_ar": "• إصلاح تعلّق تنزيلات يوتيوب على «جاري الحساب...» وخطأ HTTP 403: إلغاء طلبات HEAD إلى googlevideo.com واستبدالها بفحص GET مع Range: bytes=0-1، مع الحفاظ على ترويسة User-Agent المطابقة لعميل ANDROID_VR/IOS/ANDROID في فحص الحجم وبث الفيديو والصوت (DASH) وحذف ترويسات Referer وOrigin المتعارضة.\n• إصلاح استخراج منشورات إنستغرام (/p/) للصور المصحوبة بموسيقى والألبومات: إضافة تحليل متعدد الطبقات لـ window.__additionalDataLoaded وgql_data وcarousel_media وedge_sidecar_to_children مع تحويل shortcode إلى media_id والاستعلام التلقائي من واجهة إنستغرام لإتاحة تنزيل الموسيقى المرفقة بصيغتي M4A وMP3.",
   "force_update": false
 }
