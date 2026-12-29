@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.4.0",
-  "version_code": 5,
+  "latest_version": "1.5.0",
+  "version_code": 6,
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
-  "release_notes_en": "• Rock-Solid YouTube, Instagram & Facebook Extraction: full support for YouTube Shorts, youtu.be, live & embed links with multi-client fallback, plus upgraded Instagram Reels/Posts and Facebook share/DASH extractors with clean Arabic & English titles.\n• Blazing-Fast Parallel Fetching & Full Quality Selector: raced 8s extraction with live cancel, dynamic 144p–4K video resolutions with native audio+video muxing, dedicated M4A & MP3 audio options, and exact file sizes.\n• Instant 100% Download Completion: eliminated the 100% 'Calculating...' hang with strict stream flushing, instant Completed transition, and non-blocking Gallery indexing.",
-  "release_notes_ar": "• استخراج فائق الثبات ليوتيوب وإنستغرام وفيسبوك: دعم كامل لروابط YouTube Shorts وyoutu.be والبث المباشر بنظام عملاء متعدد، مع تطوير استخراج ريلز ومنشورات إنستغرام وفيسبوك وعرض العناوين العربية والإنجليزية بوضوح تام.\n• جلب متوازٍ فائق السرعة وكافة الجودات والصوتيات: تسريع جلب الجودات خلال ثوانٍ مع زر إلغاء فوري، وتوفير كافة دقات الفيديو من 144p حتى 4K مع دمج الصوت تلقائياً، وخيارات صوت M4A وMP3 مستقلة مع عرض الحجم الفعلي للملف.\n• إنهاء فوري للتنزيلات عند 100%: القضاء نهائياً على تعليق التنزيل عند 100% والانتقال الفوري إلى المكتملة مع فهرسة سريعة غير معطِّلة في المعرض.",
+  "release_notes_en": "• Fixed 97%–100% Download Failures: safe cross-partition file saves (zero EXDEV errors), Arabic/Unicode filename sanitization, automatic HTTP Range resume on late disconnects, and automatic progressive fallback if DASH muxing fails.\n• Faster, Reliable YouTube Extraction: parallel client racing (Android VR, iOS, Android) with an 18s mobile-friendly timeout and zero blocking Content-Length probes.\n• Instant OTA Update Detection & Better Error Clarity: cache-busted update checks, cleaner failure reasons in Downloads, and improved 15-platform edge-case handling (live streams, login walls, geo-blocks, image-only posts).",
+  "release_notes_ar": "• إصلاح فشل التنزيلات عند 97%–100%: نقل آمن للملفات بين أقسام التخزين دون أخطاء، وتنقية أسماء الملفات العربية، واستئناف تلقائي عبر HTTP Range عند انقطاع الاتصال، وتراجع تلقائي للبث المدمج لضمان الصوت والصورة.\n• تسريع وثبات استخراج يوتيوب: سباق متوازٍ للعملاء بمهلة 18 ثانية مناسبة لشبكات الجوال دون أي فحوصات حجم معطّلة.\n• اكتشاف فوري للتحديثات وتوضيح الأخطاء: منع التخزين المؤقت عند فحص التحديثات، وعرض سبب الخطأ الحقيقي في شاشة التنزيلات، وتحسين معالجة البث المباشر والمنشورات الخاصة والصور فقط.",
   "force_update": false
 }
