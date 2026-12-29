@@ -1,1505 +1,530 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LinkDrop — تحميل الفيديوهات وقوائم التشغيل بهدوء على أندرويد</title>
-  <meta name="description" content="تطبيق LinkDrop للأندرويد لتحميل الفيديوهات وقوائم التشغيل مباشرة على هاتفك بدون سيرفرات خارجية أو إعلانات، مع مشغل مدمج للملاحظات وخزنة سرية.">
-  <meta name="theme-color" content="#F8FAFC">
+  <title>LinkDrop — تحميل الفيديوهات والصوتيات بخصوصية وبدون إعلانات على أندرويد</title>
+  <meta name="description" content="تطبيق LinkDrop للأندرويد لحفظ الفيديوهات والصوتيات بجودة عالية مباشرة على هاتفك بدون إعلانات، مع المشاركة المباشرة من أي تطبيق، خزنة سرية بالبصمة، وتشغيل بدون إنترنت.">
+  <meta name="theme-color" content="#0D0F14">
 
   <!-- Icons (Preserved) -->
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2316181D'/%3E%3Crect x='26.7' y='21.8' width='46.6' height='21' rx='10.5' fill='none' stroke='%234E9F8B' stroke-width='6.6'/%3E%3Cpath d='M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z' fill='%2316181D' stroke='%2316181D' stroke-width='5.6' stroke-linejoin='miter'/%3E%3Cpath d='M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z' fill='%234E9F8B'/%3E%3Cpath d='M50 57.2v15.8m-6.8-6.8L50 73l6.8-6.8' fill='none' stroke='%2316181D' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 
-  <!-- Open Graph / WhatsApp / Telegram / Facebook (Preserved) -->
+  <!-- Open Graph (Preserved) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LinkDrop">
   <meta property="og:url" content="https://mohamed-amosh0.github.io/linkdrop-app/">
-  <meta property="og:title" content="LinkDrop — حمّل الفيديوهات وقوائم التشغيل بهدوء">
-  <meta property="og:description" content="تطبيق أندرويد مجاني وخفيف لحفظ فيديوهات يوتيوب وبينتريست مباشرة على هاتفك بدون سيرفرات أو إعلانات، مع مشغل مدمج وخزنة سرية.">
+  <meta property="og:title" content="LinkDrop — حمّل الفيديوهات والصوتيات بهدوء وبدون إعلانات">
+  <meta property="og:description" content="تطبيق أندرويد مجاني وخفيف لحفظ الفيديوهات والصوتيات مباشرة على هاتفك بدون إعلانات، مع خزنة سرية بالبصمة وتشغيل بدون إنترنت.">
   <meta property="og:image" content="https://mohamed-amosh0.github.io/linkdrop-app/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="LinkDrop — احفظ فيديوهاتك وقوائم التشغيل بهدوء • مجاني وبدون إعلانات">
+  <meta property="og:image:alt" content="LinkDrop — مجاني وبدون إعلانات على أندرويد">
 
   <!-- Twitter / X Card (Preserved) -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LinkDrop — حمّل الفيديوهات وقوائم التشغيل بهدوء">
-  <meta name="twitter:description" content="تطبيق أندرويد مجاني وخفيف لحفظ فيديوهات يوتيوب وبينتريست مباشرة على هاتفك بدون سيرفرات أو إعلانات، مع مشغل مدمج وخزنة سرية.">
+  <meta name="twitter:title" content="LinkDrop — حمّل الفيديوهات والصوتيات بهدوء وبدون إعلانات">
+  <meta name="twitter:description" content="تطبيق أندرويد مجاني وخفيف لحفظ الفيديوهات والصوتيات مباشرة على هاتفك بدون إعلانات، مع خزنة سرية بالبصمة وتشغيل بدون إنترنت.">
   <meta name="twitter:image" content="https://mohamed-amosh0.github.io/linkdrop-app/og-image.png">
 
-  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans + Inter (English) -->
+  <!-- Fonts: IBM Plex Sans Arabic (AR) & Inter (EN) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN + Configuration -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Prevent theme/direction flash before first paint -->
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            canvas: '#F8FAFC',
-            ink: '#0F172A',
-            sage: {
-              50: '#EEF7F5',
-              100: '#D9EFEA',
-              200: '#B5DFD5',
-              300: '#84C7B7',
-              400: '#5EAE9A',
-              500: '#4E9F8B',
-              600: '#3D8573',
-              700: '#2B6B5C',
-              800: '#215247',
-            },
-          },
-          fontFamily: {
-            ar: ['"Cairo"', 'system-ui', '-apple-system', 'sans-serif'],
-            en: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          boxShadow: {
-            'calm-sm': '0 2px 10px rgba(15, 23, 42, 0.035), 0 1px 2px rgba(15, 23, 42, 0.025)',
-            'calm-md': '0 14px 36px -12px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04)',
-            'calm-lg': '0 28px 64px -18px rgba(15, 23, 42, 0.14), 0 10px 24px -8px rgba(78, 159, 139, 0.12)',
-            'sage-glow': '0 14px 30px -8px rgba(78, 159, 139, 0.42)',
-            'icon-elevated': '0 22px 44px -12px rgba(15, 23, 42, 0.28), 0 8px 18px -6px rgba(78, 159, 139, 0.24)',
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- React 18, ReactDOM 18, Babel Standalone 7 (classic React.createElement runtime) -->
-  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
-
-  <!-- Lucide Icons UMD -->
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-
-  <!-- GSAP 3 + ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- Conditional Popover Polyfill (only when native Popover API is unavailable) -->
-  <script type="module">
-    if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
-      import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
-    }
-  </script>
-
-  <style>
-    :root {
-      --bg-page: #F8FAFC;
-      --ink: #0F172A;
-      --accent: #4E9F8B;
-      --accent-hover: #3D8573;
-      --accent-text: #2B6B5C;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--ink);
-      background-image:
-        radial-gradient(64rem 34rem at 50% -8rem, rgba(78, 159, 139, 0.11), transparent 72%),
-        radial-gradient(38rem 26rem at 85% 28%, rgba(78, 159, 139, 0.05), transparent 70%);
-      background-repeat: no-repeat;
-      min-block-size: 100dvh;
-      overflow-x: clip;
-    }
-
-    html[lang="ar"] body {
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-    }
-
-    html[lang="en"] body {
-      font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-    }
-
-    :where(a:any-link, button, [tabindex="-1"]):focus-visible {
-      outline: 2.5px solid var(--accent-hover);
-      outline-offset: 3px;
-    }
-
-    .ltr-inline {
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    .glass-nav {
-      background-color: rgba(248, 250, 252, 0.78);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-    }
-
-    .bento-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-    }
-
-    .bento-card:hover {
-      border-color: rgba(78, 159, 139, 0.42);
-      box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.09), 0 6px 16px -6px rgba(78, 159, 139, 0.12);
-      transform: translateY(-2px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bento-card:hover {
-        transform: none;
-      }
-    }
-
-    /* Native Top-Layer Manual Popover Toast/Drawer */
-    @supports not selector(:popover-open) {
-      [popover]:not(.\:popover-open) {
-        display: none;
-      }
-    }
-
-    [popover].install-toast-popover {
-      position: fixed;
-      inset: auto;
-      inset-block-end: 1.25rem;
-      inset-inline: 1rem;
-      margin-inline: auto;
-      margin-block: 0;
-      width: min(100% - 2rem, 32rem);
-      max-width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      overflow: visible;
-      opacity: 0;
-      transform: translateY(14px) scale(0.98);
-      transition:
-        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        display 0.28s,
-        overlay 0.28s;
-      transition-behavior: allow-discrete;
-    }
-
-    [popover].install-toast-popover:is(:popover-open, .\:popover-open) {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    @starting-style {
-      [popover].install-toast-popover:is(:popover-open, .\:popover-open) {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      [popover].install-toast-popover {
-        transform: none;
-        transition: opacity 0.12s ease, display 0.12s, overlay 0.12s;
-        transition-behavior: allow-discrete;
-      }
-      @starting-style {
-        [popover].install-toast-popover:is(:popover-open, .\:popover-open) {
-          opacity: 0;
-          transform: none;
+    (function () {
+      try {
+        var lang = localStorage.getItem('linkdrop_lang');
+        if (lang === 'en' || lang === 'ar') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
         }
-      }
-    }
+        var theme = localStorage.getItem('linkdrop_theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    .sr-only-focusable:not(:focus):not(:focus-within) {
-      position: absolute !important;
-      width: 1px !important;
-      height: 1px !important;
-      padding: 0 !important;
-      margin: -1px !important;
-      overflow: hidden !important;
-      clip-path: inset(50%) !important;
-      white-space: nowrap !important;
-      border: 0 !important;
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="antialiased selection:bg-sage-100 selection:text-sage-800">
-  <div id="root"></div>
+<body>
+  <a id="skip-link" href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
 
-  <script type="text/babel" data-presets="react">
-    const { useState, useEffect, useRef, useCallback, useMemo } = React;
-
-    /* ------------------------------------------------------------------
-       Translations (Arabic default RTL + English LTR)
-    ------------------------------------------------------------------ */
-    const TRANSLATIONS = {
-      ar: {
-        pageTitle: 'LinkDrop — تحميل الفيديوهات وقوائم التشغيل بهدوء على أندرويد',
-        pageDescription: 'تطبيق LinkDrop للأندرويد لتحميل الفيديوهات وقوائم التشغيل مباشرة على هاتفك بدون سيرفرات خارجية أو إعلانات، مع مشغل مدمج للملاحظات وخزنة سرية.',
-        skipToContent: 'انتقل إلى المحتوى الرئيسي',
-        primaryNav: 'التنقل الرئيسي',
-        navFeatures: 'المميزات',
-        navPreview: 'المعاينة',
-        navInstall: 'التثبيت',
-        langSwitchLabel: 'EN',
-        langSwitchFull: 'English',
-        langSwitchAria: 'Switch language to English',
-
-        eyebrowPill: 'مجاني • بدون إعلانات • 100% على جهازك',
-        downloadsLabel: 'تحميل',
-        heroTitleStart: 'احفظ فيديوهاتك',
-        heroTitleAccent: 'بهدوء وخصوصية تامة',
-        heroSubtitle: 'تطبيق أندرويد فائق البساطة لاستخراج وحفظ الفيديوهات وقوائم التشغيل مباشرة على هاتفك — بدون سيرفرات خارجية، بدون تتبع، وبخزنة سرية محمية بالبصمة.',
-        downloadCta: 'تحميل LinkDrop APK',
-        downloadMeta: 'أندرويد 8.0 فأحدث • تثبيت مباشر',
-        howToInstall: 'خطوات التثبيت',
-
-        /* Interactive Phone Mockup */
-        mockupSectionLabel: 'معاينة تفاعلية لتجربة LinkDrop',
-        mockupPause: 'إيقاف العرض التلقائي',
-        mockupPlay: 'تشغيل العرض التلقائي',
-        mockupSteps: [
-          { id: 'paste', short: 'لصق الرابط', title: 'الصق أي رابط' },
-          { id: 'download', short: 'تحميل HD', title: 'استخراج فوري بدقة عالية' },
-          { id: 'vault', short: 'الخزنة السرية', title: 'خزنة محمية بالبصمة' },
-        ],
-        mockupPasteLabel: 'تم اكتشاف رابط جاهز',
-        mockupPasteUrl: 'youtube.com/watch?v=calm-design',
-        mockupQualityLabel: 'اختر الجودة المناسبة',
-        mockupActionBtn: 'حفظ على الهاتف',
-        mockupDownloadingTitle: 'جاري الحفظ محلياً...',
-        mockupDownloadingSub: 'معالجة مباشرة على جهازك • بدون سيرفر',
-        mockupGallerySaved: 'مزامنة تلقائية مع معرض الصور',
-        mockupVaultTitle: 'الخزنة السرية',
-        mockupVaultBadge: 'محمية بالبصمة ورمز PIN',
-        mockupVaultItem1: 'محاضرة تصميم هادئ.mp4',
-        mockupVaultItem2: 'قائمة تشغيل بودكاست (12)',
-        mockupVaultNote: 'ملاحظة عند 02:14 — الفكرة الأساسية',
-
-        /* Bento Grid */
-        bentoEyebrow: 'مصمم للهدوء والبساطة',
-        bentoTitle: 'كل ما تحتاجه، بدون أي ضوضاء',
-        bentoSubtitle: 'أربع ركائز أساسية تجعل حفظ محتواك المفضل سريعاً وخاصاً ومنظماً.',
-        bentoCards: [
-          {
-            id: 'extract',
-            tag: 'استخراج شامل',
-            title: 'استخراج متعدد المنصات بلمسة واحدة',
-            desc: 'يدعم YouTube وقوائم التشغيل، Facebook، TikTok، Instagram، Pinterest، X والويب مباشرة بدقات تصل إلى 1080p وصوت نقي.',
-            platforms: ['YouTube', 'TikTok', 'Instagram', 'Facebook', 'Pinterest', 'X', 'Web'],
-          },
-          {
-            id: 'ondevice',
-            tag: 'خصوصية مطلقة',
-            title: '100% على جهازك وبدون إعلانات',
-            desc: 'لا سيرفرات خارجية، لا تتبع، ولا نوافذ منبثقة. كل عملية استخراج تتم محلياً على هاتفك بأقصى سرعة وأمان.',
-            metric: '0 إعلانات • 0 سيرفرات',
-          },
-          {
-            id: 'vault',
-            tag: 'حماية بيومترية',
-            title: 'خزنة سرية بالبصمة ورمز PIN',
-            desc: 'احفظ فيديوهاتك الخاصة في مساحة معزولة ومخفية تماماً عن المعرض العام، لا تُفتح إلا ببصمتك أو رمزك السري.',
-            badge: 'بصمة الإصبع + PIN',
-          },
-          {
-            id: 'notes',
-            tag: 'تنظيم ذكي',
-            title: 'ملاحظات مرتبطة بالوقت ومزامنة المعرض',
-            desc: 'حفظ تلقائي ومنظم في معرض هاتفك، مع مشغل مدمج يتيح لك تدوين ملاحظات زمنية للعودة لأي لحظة مهمة بضغطة واحدة.',
-            sampleNoteTime: '04:18',
-            sampleNoteText: 'ملخص النقطة الذهبية للرجوع لاحقاً',
-            galleryChip: 'مزامنة تلقائية للمعرض',
-          },
-        ],
-
-        /* Permanent 3-Step Install Guide */
-        installEyebrow: 'دليل التثبيت السريع',
-        installTitle: 'ثبّت LinkDrop في 3 خطوات هادئة',
-        installSubtitle: 'تثبيت ملف APK مباشر لا يستغرق أكثر من ثوانٍ معدودة.',
-        installSteps: [
-          {
-            title: 'افتح ملف APK بعد التحميل',
-            desc: 'اضغط على الإشعار بعد اكتمال التنزيل أو افتح الملف من مجلد التنزيلات في هاتفك.',
-          },
-          {
-            title: 'اسمح بالتثبيت من هذا المصدر',
-            desc: 'إذا طلب أندرويد ذلك، فعّل خيار «السماح من هذا المصدر» لمرة واحدة فقط.',
-          },
-          {
-            title: 'استمتع بتجربة LinkDrop',
-            desc: 'اضغط «تثبيت» وابدأ بحفظ فيديوهاتك وقوائمك بهدوء وبدون إعلانات.',
-          },
-        ],
-
-        /* Install Toast / Drawer */
-        toastRegionLabel: 'إشعارات التحميل والتثبيت',
-        toastTitle: 'بدأ تحميل LinkDrop!',
-        toastSubtitle: 'اتبع هذه الخطوات الثلاث البسيطة على أندرويد:',
-        toastSteps: [
-          'افتح ملف APK الذي تم تنزيله',
-          'فعّل «التثبيت من مصادر غير معروفة» إذا طُلب منك',
-          'اضغط تثبيت واستمتع بـ LinkDrop',
-        ],
-        toastClose: 'إغلاق',
-        toastAriaAnnounce: 'بدأ تحميل تطبيق LinkDrop. افتح ملف APK بعد التنزيل واسمح بالتثبيت من هذا المصدر للاستمتاع بالتطبيق.',
-
-        footerNote: 'يعمل محلياً بالكامل على جهازك • مجاني ومفتوح للهدوء.',
-      },
-
-      en: {
-        pageTitle: 'LinkDrop — Calm On-Device Video & Playlist Downloader for Android',
-        pageDescription: 'Download videos and playlists directly on your Android phone with LinkDrop — no external servers, no ads, built-in timestamped notes player, and a biometric Private Vault.',
-        skipToContent: 'Skip to main content',
-        primaryNav: 'Primary',
-        navFeatures: 'Features',
-        navPreview: 'Preview',
-        navInstall: 'Install',
-        langSwitchLabel: 'عربي',
-        langSwitchFull: 'العربية',
-        langSwitchAria: 'التبديل إلى اللغة العربية',
-
-        eyebrowPill: 'Free • Ad-Free • 100% On-Device',
-        downloadsLabel: 'downloads',
-        heroTitleStart: 'Save your videos',
-        heroTitleAccent: 'with calm & privacy',
-        heroSubtitle: 'An ultra-minimal Android app to extract and save videos & playlists directly on your phone — zero external servers, zero tracking, and a biometric Private Vault.',
-        downloadCta: 'Download LinkDrop APK',
-        downloadMeta: 'Android 8.0+ • Direct APK',
-        howToInstall: 'Install guide',
-
-        /* Interactive Phone Mockup */
-        mockupSectionLabel: 'Interactive LinkDrop interface preview',
-        mockupPause: 'Pause auto-preview',
-        mockupPlay: 'Play auto-preview',
-        mockupSteps: [
-          { id: 'paste', short: 'Paste Link', title: 'Paste any link' },
-          { id: 'download', short: 'HD Save', title: 'Instant HD extraction' },
-          { id: 'vault', short: 'Private Vault', title: 'Biometric Private Vault' },
-        ],
-        mockupPasteLabel: 'Link detected & ready',
-        mockupPasteUrl: 'youtube.com/watch?v=calm-design',
-        mockupQualityLabel: 'Choose your quality',
-        mockupActionBtn: 'Save to Device',
-        mockupDownloadingTitle: 'Saving locally...',
-        mockupDownloadingSub: 'Processed on-device • Zero servers',
-        mockupGallerySaved: 'Auto-synced to Phone Gallery',
-        mockupVaultTitle: 'Private Vault',
-        mockupVaultBadge: 'Fingerprint & PIN Protected',
-        mockupVaultItem1: 'Minimal Design Talk.mp4',
-        mockupVaultItem2: 'Podcast Playlist (12)',
-        mockupVaultNote: 'Note at 02:14 — Core takeaway',
-
-        /* Bento Grid */
-        bentoEyebrow: 'Crafted for Calm',
-        bentoTitle: 'Everything you need, zero clutter',
-        bentoSubtitle: 'Four focused pillars designed to keep your saved media fast, private, and effortlessly organized.',
-        bentoCards: [
-          {
-            id: 'extract',
-            tag: 'Universal Extraction',
-            title: 'Universal Multi-Platform Extraction',
-            desc: 'Download from YouTube & Playlists, Facebook, TikTok, Instagram, Pinterest, X & the Web in crisp 1080p HD or clean audio.',
-            platforms: ['YouTube', 'TikTok', 'Instagram', 'Facebook', 'Pinterest', 'X', 'Web'],
-          },
-          {
-            id: 'ondevice',
-            tag: 'Zero Tracking',
-            title: '100% On-Device & Ad-Free',
-            desc: 'No external servers, zero tracking, and no intrusive popups. Everything runs directly on your phone at instant local speed.',
-            metric: '0 Ads • 0 Servers',
-          },
-          {
-            id: 'vault',
-            tag: 'Biometric Lock',
-            title: 'Biometric Private Vault',
-            desc: 'Keep personal downloads hidden from your public gallery inside an isolated vault protected by Fingerprint & PIN.',
-            badge: 'Fingerprint + PIN',
-          },
-          {
-            id: 'notes',
-            tag: 'Smart Organization',
-            title: 'Timestamped Notes & Gallery Sync',
-            desc: 'Auto-saves cleanly to your phone Gallery, paired with an in-app player for timestamped video notes you can jump back to in one tap.',
-            sampleNoteTime: '04:18',
-            sampleNoteText: 'Key insight to revisit later',
-            galleryChip: 'Auto Gallery Sync',
-          },
-        ],
-
-        /* Permanent 3-Step Install Guide */
-        installEyebrow: 'Quick Setup',
-        installTitle: 'Install LinkDrop in 3 calm steps',
-        installSubtitle: 'Direct APK installation takes just a few seconds on Android.',
-        installSteps: [
-          {
-            title: 'Open downloaded APK',
-            desc: 'Tap the download notification or open the APK file from your Downloads folder.',
-          },
-          {
-            title: 'Allow "Install from unknown sources"',
-            desc: 'If Android prompts you, enable "Allow from this source" just once.',
-          },
-          {
-            title: 'Enjoy LinkDrop',
-            desc: 'Tap Install and start saving videos calmly with zero ads or servers.',
-          },
-        ],
-
-        /* Install Toast / Drawer */
-        toastRegionLabel: 'Download and installation notifications',
-        toastTitle: 'LinkDrop download started',
-        toastSubtitle: '3 quick steps to install on Android:',
-        toastSteps: [
-          'Open downloaded APK',
-          'Allow "Install from unknown sources" if prompted',
-          'Enjoy LinkDrop',
-        ],
-        toastClose: 'Close',
-        toastAriaAnnounce: 'LinkDrop download started. Open the downloaded APK, allow Install from unknown sources if prompted, and enjoy LinkDrop.',
-
-        footerNote: 'Runs 100% locally on your device • Free & Ad-Free.',
-      },
-    };
-
-    /* ------------------------------------------------------------------
-       Official LinkDrop Brand Icon (Exact Dark Squircle + Sage Chain/Drop)
-    ------------------------------------------------------------------ */
-    function LinkDropLogo({ className = 'w-10 h-10', decorative = true }) {
-      return (
-        <svg
-          className={className}
-          viewBox="0 0 100 100"
-          aria-hidden={decorative ? 'true' : undefined}
-          role={decorative ? undefined : 'img'}
-          aria-label={decorative ? undefined : 'LinkDrop'}
-        >
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="LinkDrop">
+        <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
           <rect width="100" height="100" rx="24" fill="#16181D" />
-          <rect
-            x="26.7"
-            y="21.8"
-            width="46.6"
-            height="21"
-            rx="10.5"
-            fill="none"
-            stroke="#4E9F8B"
-            strokeWidth="6.6"
-          />
-          <path
-            d="M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z"
-            fill="#16181D"
-            stroke="#16181D"
-            strokeWidth="5.6"
-            strokeLinejoin="miter"
-          />
-          <path
-            d="M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z"
-            fill="#4E9F8B"
-          />
-          <path
-            d="M50 57.2v15.8m-6.8-6.8L50 73l6.8-6.8"
-            fill="none"
-            stroke="#16181D"
-            strokeWidth="4.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <rect x="26.7" y="21.8" width="46.6" height="21" rx="10.5" fill="none" stroke="#4E9F8B" stroke-width="6.6" />
+          <path d="M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z" fill="#16181D" stroke="#16181D" stroke-width="5.6" stroke-linejoin="miter" />
+          <path d="M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z" fill="#4E9F8B" />
+          <path d="M50 57.2v15.8m-6.8-6.8L50 73l6.8-6.8" fill="none" stroke="#16181D" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-      );
-    }
+        <span lang="en">LinkDrop</span>
+      </a>
 
-    /* ------------------------------------------------------------------
-       Lucide Icon React Wrapper (Zero-flicker SVG from window.lucide)
-    ------------------------------------------------------------------ */
-    function LucideIcon({ name, size = 20, strokeWidth = 2, className = '' }) {
-      const iconDef = window.lucide && window.lucide.icons ? window.lucide.icons[name] : null;
-      if (!iconDef) {
-        return <span className={`inline-block ${className}`} style={{ width: size, height: size }} aria-hidden="true" />;
-      }
-      const children = Array.isArray(iconDef[2])
-        ? iconDef[2]
-        : (Array.isArray(iconDef) && Array.isArray(iconDef[0]) ? iconDef : []);
-      return (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={className}
-          aria-hidden="true"
-        >
-          {children.map(([tag, attrs], idx) => React.createElement(tag, Object.assign({}, attrs, { key: idx })))}
-        </svg>
-      );
-    }
+      <nav class="header-nav" aria-label="Navigation">
+        <a id="nav-features" href="#features" class="nav-link">المميزات</a>
+        <a id="nav-whats-new" href="#whats-new" class="nav-link">ما الجديد</a>
+        <a id="nav-install" href="#install" class="nav-link">التثبيت</a>
+      </nav>
 
-    /* ------------------------------------------------------------------
-       Interactive Calm Phone Mockup Component
-    ------------------------------------------------------------------ */
-    function PhoneMockup({ t, lang }) {
-      const [activeStep, setActiveStep] = useState(0);
-      const [isPaused, setIsPaused] = useState(false);
-      const [selectedQuality, setSelectedQuality] = useState('1080p');
-      const mockupWrapRef = useRef(null);
-      const screenRef = useRef(null);
+      <div class="header-controls">
+        <button id="lang-toggle" type="button" class="control-btn" aria-label="Switch language to English">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="lang-toggle-label">EN</span>
+        </button>
 
-      // Gentle GSAP floating/breathing motion respecting reduced-motion
-      useEffect(() => {
-        if (!window.gsap || !mockupWrapRef.current) return;
-        const mm = window.gsap.matchMedia();
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          window.gsap.to(mockupWrapRef.current, {
-            y: -8,
-            duration: 3.6,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true,
-          });
-        });
-        return () => mm.revert();
-      }, []);
+        <button id="theme-toggle" type="button" class="control-btn control-btn--icon" aria-label="التبديل إلى الوضع الفاتح">
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg id="icon-moon" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-      // Auto-cycle between the 3 calm interface states unless paused
-      useEffect(() => {
-        if (isPaused) return;
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) return;
-        const timer = setInterval(() => {
-          setActiveStep((prev) => (prev + 1) % 3);
-        }, 4200);
-        return () => clearInterval(timer);
-      }, [isPaused]);
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-meta-row">
+            <span id="hero-version-pill" class="metric-pill metric-pill--version ltr-inline">v1.8.0</span>
 
-      // Subtle screen transition on step switch
-      useEffect(() => {
-        if (!window.gsap || !screenRef.current) return;
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) return;
-        window.gsap.fromTo(
-          screenRef.current,
-          { opacity: 0.4, y: 6 },
-          { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
-        );
-      }, [activeStep]);
-
-      return (
-        <div
-          id="preview"
-          className="relative flex flex-col items-center scroll-mt-24"
-          aria-label={t.mockupSectionLabel}
-        >
-          {/* Ambient soft sage halo behind phone */}
-          <div
-            className="pointer-events-none absolute -inset-6 rounded-full opacity-60 blur-3xl"
-            style={{
-              background:
-                'radial-gradient(circle at 50% 45%, rgba(78, 159, 139, 0.22), rgba(248, 250, 252, 0) 70%)',
-            }}
-            aria-hidden="true"
-          />
-
-          {/* Interactive Step Switcher + Pause Control */}
-          <div className="relative z-10 mb-5 flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-slate-200/80 bg-white/90 p-1.5 shadow-calm-sm backdrop-blur-md">
-            <div role="tablist" aria-label={t.mockupSectionLabel} className="flex items-center gap-1">
-              {t.mockupSteps.map((step, idx) => {
-                const isSelected = activeStep === idx;
-                return (
-                  <button
-                    key={step.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      setActiveStep(idx);
-                      setIsPaused(true);
-                    }}
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
-                      isSelected
-                        ? 'bg-ink text-white shadow-sm'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-ink'
-                    }`}
-                  >
-                    {step.short}
-                  </button>
-                );
-              })}
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? t.mockupPlay : t.mockupPause}
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/80 bg-slate-50 text-slate-600 transition-colors hover:border-sage-300 hover:bg-sage-50 hover:text-sage-700"
-            >
-              <LucideIcon name={isPaused ? 'Play' : 'Pause'} size={13} strokeWidth={2.2} />
-            </button>
+            <span class="metric-pill" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <strong id="downloads-metric-text" class="tabular-nums">جاري تحميل الإحصائيات…</strong>
+            </span>
           </div>
 
-          {/* Sleek Minimal Phone Frame */}
-          <div ref={mockupWrapRef} className="relative z-10 w-full max-w-[308px]">
-            <div className="rounded-[2.5rem] border border-slate-200/90 bg-white p-2.5 shadow-calm-lg">
-              {/* Inner Screen */}
-              <div className="relative overflow-hidden rounded-[2rem] border border-slate-100 bg-[#F8FAFC] px-4 pb-5 pt-3">
-                {/* Status Bar & Dynamic Pill */}
-                <div className="mb-4 flex items-center justify-between px-1 text-[10px] font-semibold text-slate-400">
-                  <span className="ltr-inline">9:41</span>
-                  <div className="h-4 w-16 rounded-full bg-slate-900/90" aria-hidden="true" />
-                  <div className="flex items-center gap-1" aria-hidden="true">
-                    <span className="h-1.5 w-1.5 rounded-full bg-sage-500" />
-                    <span className="h-2 w-3.5 rounded-[3px] border border-slate-300 bg-slate-400/70" />
+          <h1 id="main-content" tabindex="-1" class="hero-title">
+            <span id="hero-title">احفظ فيديوهاتك وصوتياتك بهدوء وبدون إعلانات</span>
+          </h1>
+
+          <p id="hero-subtitle" class="hero-subtitle">
+            تطبيق أندرويد خفيف ومجاني لحفظ الفيديوهات بجودة عالية والصوت مباشرة على هاتفك — شارك الرابط من أي تطبيق، شغّل ملفاتك بدون إنترنت، واحفظ ما يخصك في خزنة محمية بالبصمة.
+          </p>
+
+          <div class="download-box">
+            <a
+              id="primary-download-btn"
+              href="https://github.com/Mohamed-Amosh0/LinkDrop/releases/download/v1.8.0/app-arm64-v8a-release.apk"
+              class="primary-download-btn"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span id="primary-download-label">تحميل LinkDrop للأندرويد</span>
+              <span id="primary-download-version" class="btn-version-tag ltr-inline">v1.8.0</span>
+            </a>
+
+            <div class="download-submeta">
+              <span class="download-submeta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span id="meta-android">أندرويد 8.0 فأحدث</span>
+              </span>
+              <span aria-hidden="true">•</span>
+              <span id="meta-free">مجاني وبدون إعلانات</span>
+              <span aria-hidden="true">•</span>
+              <a id="meta-install-link" href="#install" class="inline-link">دليل التثبيت</a>
+            </div>
+
+            <details class="abi-disclosure">
+              <summary class="abi-summary">
+                <span id="abi-summary-label">خيارات المعالج وروابط بديلة</span>
+                <svg class="abi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div id="abi-list" class="abi-list"></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Realistic Android Device Mockup -->
+        <div class="device-stage">
+          <div class="device-tabs" role="tablist" aria-label="LinkDrop App Screens">
+            <button id="mockup-tab-0" type="button" role="tab" aria-selected="true" aria-controls="phone-view-0" class="device-tab">الرئيسية</button>
+            <button id="mockup-tab-1" type="button" role="tab" aria-selected="false" aria-controls="phone-view-1" class="device-tab">التنزيلات</button>
+            <button id="mockup-tab-2" type="button" role="tab" aria-selected="false" aria-controls="phone-view-2" class="device-tab">الخزنة</button>
+          </div>
+
+          <div class="android-phone" aria-label="LinkDrop Android UI Preview">
+            <div class="phone-screen">
+              <!-- Android Status Bar -->
+              <div class="phone-statusbar" aria-hidden="true">
+                <span class="ltr-inline">9:41</span>
+                <span class="phone-camera-cutout"></span>
+                <span class="phone-status-icons ltr-inline">5G • 94%</span>
+              </div>
+
+              <!-- App Top Bar -->
+              <div class="phone-appbar">
+                <div class="phone-appbar-brand">
+                  <svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true">
+                    <rect width="100" height="100" rx="24" fill="#16181D" />
+                    <rect x="26.7" y="21.8" width="46.6" height="21" rx="10.5" fill="none" stroke="#4E9F8B" stroke-width="6.6" />
+                    <path d="M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z" fill="#4E9F8B" />
+                    <path d="M50 57.2v15.8m-6.8-6.8L50 73l6.8-6.8" fill="none" stroke="#16181D" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span lang="en">LinkDrop</span>
+                </div>
+                <span id="phone-badge" class="phone-appbar-badge">بدون إعلانات</span>
+              </div>
+
+              <!-- Screen 0: Home / Extract -->
+              <div id="phone-view-0" class="phone-view" role="tabpanel">
+                <div class="phone-clipboard-pill">
+                  <span id="phone-clip-text">تم اكتشاف رابط في الحافظة — اضغط للصق</span>
+                </div>
+
+                <div class="phone-card">
+                  <div class="phone-label">
+                    <span id="phone-url-label">الرابط أو المشاركة المباشرة</span>
+                    <span class="ltr-inline">HD</span>
+                  </div>
+                  <div class="phone-url-bar ltr-inline">youtube.com/watch?v=linkdrop-hd</div>
+                </div>
+
+                <div class="phone-card">
+                  <div class="phone-label">
+                    <span id="phone-quality-label">الجودة</span>
+                  </div>
+                  <div class="phone-quality-grid">
+                    <button type="button" class="phone-quality-btn ltr-inline" data-quality="1080p" aria-pressed="true">1080p</button>
+                    <button type="button" class="phone-quality-btn ltr-inline" data-quality="720p" aria-pressed="false">720p</button>
+                    <button type="button" class="phone-quality-btn ltr-inline" data-quality="M4A" aria-pressed="false">M4A</button>
                   </div>
                 </div>
 
-                {/* App Mini Header */}
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <LinkDropLogo className="h-6 w-6 rounded-md shadow-xs" />
-                    <span lang="en" className="text-xs font-bold tracking-tight text-ink">
-                      LinkDrop
-                    </span>
+                <button id="phone-save-btn" type="button" class="phone-cta">تحميل على الهاتف (1080p)</button>
+              </div>
+
+              <!-- Screen 1: Downloads & Offline Player -->
+              <div id="phone-view-1" class="phone-view" role="tabpanel" hidden>
+                <div class="phone-clipboard-pill">
+                  <span id="phone-offline-tag">يعمل بدون إنترنت</span>
+                </div>
+
+                <div class="phone-card">
+                  <div class="phone-media-row">
+                    <div class="phone-thumb" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6 4 20 12 6 20 6 4" />
+                      </svg>
+                    </div>
+                    <div class="phone-media-meta">
+                      <div id="phone-video-title" class="phone-media-title">ملخص تصميم واجهات أندرويد.mp4</div>
+                      <div id="phone-video-sub" class="phone-media-sub">1080p HD • 28.4 MB • محفوظ محلياً</div>
+                    </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-sage-50 px-2 py-0.5 text-[10px] font-semibold text-sage-700">
-                    <span className="h-1.5 w-1.5 rounded-full bg-sage-500" />
-                    {lang === 'ar' ? 'محلي' : 'Local'}
-                  </span>
+                  <div class="phone-chip-row">
+                    <span id="phone-extract-audio" class="phone-chip">استخراج الصوت (M4A)</span>
+                    <span id="phone-share-file" class="phone-chip">مشاركة الملف</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 2: Biometric Private Vault -->
+              <div id="phone-view-2" class="phone-view" role="tabpanel" hidden>
+                <div class="phone-vault-header">
+                  <div>
+                    <div id="phone-vault-title" class="phone-media-title">الخزنة السرية</div>
+                    <div id="phone-vault-sub" class="phone-media-sub">مخفية عن المعرض • محمية بالبصمة</div>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6EC2AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
                 </div>
 
-                {/* Screen Content Area */}
-                <div ref={screenRef} className="min-h-[248px]">
-                  {activeStep === 0 && (
-                    <div className="space-y-3">
-                      <div className="rounded-2xl border border-sage-200/80 bg-white p-3 shadow-calm-sm">
-                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-sage-700">
-                          <span className="inline-flex items-center gap-1.5">
-                            <LucideIcon name="Link2" size={13} />
-                            {t.mockupPasteLabel}
-                          </span>
-                          <span className="rounded bg-sage-50 px-1.5 py-0.5 text-[10px] text-sage-700">
-                            HD
-                          </span>
-                        </div>
-                        <div className="truncate rounded-xl bg-slate-50 px-2.5 py-2 text-[11px] font-medium text-slate-600 ltr-inline">
-                          {t.mockupPasteUrl}
-                        </div>
-                      </div>
-
-                      <div className="rounded-2xl border border-slate-200/70 bg-white p-3 shadow-calm-sm">
-                        <p className="mb-2 text-[11px] font-semibold text-slate-500">
-                          {t.mockupQualityLabel}
-                        </p>
-                        <div className="grid grid-cols-3 gap-1.5">
-                          {['1080p', '720p', 'MP3'].map((q) => (
-                            <button
-                              key={q}
-                              type="button"
-                              onClick={() => setSelectedQuality(q)}
-                              className={`rounded-xl py-1.5 text-[11px] font-bold transition-colors ${
-                                selectedQuality === q
-                                  ? 'bg-sage-50 text-sage-700 ring-1 ring-sage-400'
-                                  : 'bg-slate-50 text-slate-500 hover:bg-slate-100'
-                              }`}
-                            >
-                              {q}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveStep(1);
-                          setIsPaused(true);
-                        }}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-sage-500 py-2.5 text-xs font-bold text-white shadow-sage-glow transition-colors hover:bg-sage-600"
-                      >
-                        <LucideIcon name="Download" size={14} />
-                        {t.mockupActionBtn} ({selectedQuality})
-                      </button>
+                <div class="phone-card">
+                  <div class="phone-media-row">
+                    <div class="phone-thumb" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                      </svg>
                     </div>
-                  )}
-
-                  {activeStep === 1 && (
-                    <div className="space-y-3">
-                      <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-calm-sm">
-                        <div className="mb-3 flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-50 text-sage-700">
-                            <LucideIcon name="Film" size={18} />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-bold text-ink">
-                              {t.mockupDownloadingTitle}
-                            </p>
-                            <p className="truncate text-[10px] text-slate-500">
-                              {t.mockupDownloadingSub}
-                            </p>
-                          </div>
-                          <span className="text-xs font-extrabold text-sage-700 ltr-inline">
-                            100%
-                          </span>
-                        </div>
-
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                          <div className="h-full w-full rounded-full bg-gradient-to-r from-sage-400 to-sage-600" />
-                        </div>
-
-                        <div className="mt-3 flex items-center justify-between text-[10px] font-medium text-slate-500">
-                          <span className="ltr-inline">1080p • 24.8 MB</span>
-                          <span className="inline-flex items-center gap-1 font-semibold text-sage-700">
-                            <LucideIcon name="CheckCircle2" size={12} />
-                            {lang === 'ar' ? 'اكتمل' : 'Saved'}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2.5 rounded-2xl border border-sage-200/70 bg-sage-50/70 px-3 py-2.5">
-                        <LucideIcon name="Image" size={15} className="shrink-0 text-sage-700" />
-                        <span className="text-[11px] font-semibold text-sage-800">
-                          {t.mockupGallerySaved}
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveStep(2);
-                          setIsPaused(true);
-                        }}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white py-2 text-[11px] font-semibold text-slate-700 transition-colors hover:border-sage-300 hover:text-sage-700"
-                      >
-                        <LucideIcon name="ShieldCheck" size={14} className="text-sage-600" />
-                        {lang === 'ar' ? 'نقل إلى الخزنة السرية' : 'Move to Private Vault'}
-                      </button>
+                    <div class="phone-media-meta">
+                      <div id="phone-vault-item-1" class="phone-media-title">محاضرة مسجلة.mp4</div>
+                      <div class="phone-media-sub ltr-inline">14:20 • 1080p</div>
                     </div>
-                  )}
-
-                  {activeStep === 2 && (
-                    <div className="space-y-2.5">
-                      <div className="rounded-2xl bg-[#16181D] p-3.5 text-white shadow-calm-md">
-                        <div className="mb-2 flex items-center justify-between">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold">
-                            <LucideIcon name="Fingerprint" size={16} className="text-sage-400" />
-                            {t.mockupVaultTitle}
-                          </span>
-                          <span className="rounded-full bg-sage-500/20 px-2 py-0.5 text-[10px] font-semibold text-sage-300">
-                            <LucideIcon name="Lock" size={10} className="inline me-1" />
-                            AES
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-300">{t.mockupVaultBadge}</p>
-                      </div>
-
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-3 py-2 shadow-calm-sm">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <LucideIcon name="PlayCircle" size={15} className="shrink-0 text-sage-600" />
-                            <span className="truncate text-[11px] font-semibold text-ink">
-                              {t.mockupVaultItem1}
-                            </span>
-                          </div>
-                          <span className="text-[10px] text-slate-400 ltr-inline">14:20</span>
-                        </div>
-
-                        <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-3 py-2 shadow-calm-sm">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <LucideIcon name="ListVideo" size={15} className="shrink-0 text-sage-600" />
-                            <span className="truncate text-[11px] font-semibold text-ink">
-                              {t.mockupVaultItem2}
-                            </span>
-                          </div>
-                          <span className="text-[10px] text-slate-400">HD</span>
-                        </div>
-
-                        <div className="flex items-center gap-2 rounded-xl border border-sage-200/70 bg-sage-50/70 px-3 py-2">
-                          <LucideIcon name="Bookmark" size={13} className="shrink-0 text-sage-700" />
-                          <span className="truncate text-[10.5px] font-semibold text-sage-800">
-                            {t.mockupVaultNote}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
 
-                {/* Home Bar Indicator */}
-                <div className="mt-4 flex justify-center" aria-hidden="true">
-                  <div className="h-1 w-24 rounded-full bg-slate-300/80" />
+                <div class="phone-card">
+                  <div class="phone-media-row">
+                    <div class="phone-thumb" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                      </svg>
+                    </div>
+                    <div class="phone-media-meta">
+                      <div id="phone-vault-item-2" class="phone-media-title">بودكاست صوتي.m4a</div>
+                      <div class="phone-media-sub ltr-inline">32:10 • M4A</div>
+                    </div>
+                  </div>
                 </div>
+              </div>
+
+              <!-- App Bottom Bar -->
+              <div class="phone-bottom-nav" aria-hidden="true">
+                <span id="phone-nav-0" data-active="true">الرئيسية</span>
+                <span id="phone-nav-1" data-active="false">التنزيلات</span>
+                <span id="phone-nav-2" data-active="false">الخزنة</span>
               </div>
             </div>
           </div>
         </div>
-      );
-    }
+      </div>
+    </section>
 
-    /* ------------------------------------------------------------------
-       Main App Component
-    ------------------------------------------------------------------ */
-    function App() {
-      const [lang, setLang] = useState('ar');
-      const [version, setVersion] = useState('1.2.0');
-      const [downloadCount, setDownloadCount] = useState(null);
-      const [displayCount, setDisplayCount] = useState(0);
-      const [toastOpen, setToastOpen] = useState(false);
-      const [liveAnnouncement, setLiveAnnouncement] = useState('');
-
-      const heroRef = useRef(null);
-      const bentoRef = useRef(null);
-      const counterBadgeRef = useRef(null);
-      const counterObjRef = useRef({ val: 0 });
-      const toastPopoverRef = useRef(null);
-      const downloadBtnRef = useRef(null);
-      const hasAnimatedInitialCountRef = useRef(false);
-
-      const t = TRANSLATIONS[lang];
-
-      // Sync <html lang dir>, <title>, and <meta description> seamlessly without reload
-      useEffect(() => {
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        document.title = t.pageTitle;
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute('content', t.pageDescription);
-      }, [lang, t]);
-
-      // Fetch dynamic version from ./version.json
-      useEffect(() => {
-        let active = true;
-        fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' })
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (!active || !data || typeof data.latest_version !== 'string') return;
-            const clean = data.latest_version.trim().replace(/^v/i, '');
-            if (clean) setVersion(clean);
-          })
-          .catch(() => {});
-        return () => {
-          active = false;
-        };
-      }, []);
-
-      // Fetch live GitHub Release APK download stats with localStorage cache + calm fallback baseline
-      useEffect(() => {
-        let active = true;
-        const CACHE_KEY = 'linkdrop_gh_downloads_cache';
-        const LOCAL_CLICKS_KEY = 'linkdrop_local_download_clicks';
-        const FALLBACK_BASELINE = 128;
-
-        const getLocalClicks = () => {
-          try {
-            return Math.max(0, parseInt(localStorage.getItem(LOCAL_CLICKS_KEY) || '0', 10) || 0);
-          } catch {
-            return 0;
-          }
-        };
-
-        const getCachedBase = () => {
-          try {
-            const raw = localStorage.getItem(CACHE_KEY);
-            if (!raw) return null;
-            const parsed = JSON.parse(raw);
-            if (typeof parsed.count === 'number' && parsed.count >= 0) return parsed.count;
-          } catch {}
-          return null;
-        };
-
-        fetch('https://api.github.com/repos/Mohamed-Amosh0/LinkDrop/releases', {
-          headers: { Accept: 'application/vnd.github+json' },
-        })
-          .then((res) => {
-            if (!res.ok) throw new Error('GitHub API unavailable or rate-limited');
-            return res.json();
-          })
-          .then((releases) => {
-            if (!active) return;
-            let total = 0;
-            if (Array.isArray(releases)) {
-              for (const rel of releases) {
-                if (Array.isArray(rel.assets)) {
-                  for (const asset of rel.assets) {
-                    const name = (asset.name || '').toLowerCase();
-                    if (name.endsWith('.apk')) {
-                      total += Number(asset.download_count) || 0;
-                    }
-                  }
-                }
-              }
-            }
-            const resolvedBase = total > 0 ? total : (getCachedBase() ?? FALLBACK_BASELINE);
-            try {
-              localStorage.setItem(CACHE_KEY, JSON.stringify({ count: resolvedBase, ts: Date.now() }));
-            } catch {}
-            setDownloadCount(resolvedBase + getLocalClicks());
-          })
-          .catch(() => {
-            if (!active) return;
-            const cached = getCachedBase();
-            setDownloadCount((cached !== null ? cached : FALLBACK_BASELINE) + getLocalClicks());
-          });
-
-        return () => {
-          active = false;
-        };
-      }, []);
-
-      // Animate download counter smoothly from 0 using GSAP
-      useEffect(() => {
-        if (downloadCount === null) return;
-        const prefersReduced =
-          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (!window.gsap || prefersReduced) {
-          counterObjRef.current.val = downloadCount;
-          setDisplayCount(downloadCount);
-          hasAnimatedInitialCountRef.current = true;
-          return;
-        }
-
-        const duration = hasAnimatedInitialCountRef.current ? 0.45 : 1.5;
-        hasAnimatedInitialCountRef.current = true;
-
-        const tween = window.gsap.to(counterObjRef.current, {
-          val: downloadCount,
-          duration,
-          ease: 'power3.out',
-          onUpdate: () => {
-            setDisplayCount(Math.round(counterObjRef.current.val));
-          },
-        });
-
-        return () => tween.kill();
-      }, [downloadCount]);
-
-      // GSAP Hero Stagger Entrance & Bento ScrollTrigger Stagger Reveal
-      useEffect(() => {
-        if (!window.gsap) return;
-        if (window.ScrollTrigger) {
-          window.gsap.registerPlugin(window.ScrollTrigger);
-        }
-
-        const mm = window.gsap.matchMedia();
-
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          if (heroRef.current) {
-            const heroItems = heroRef.current.querySelectorAll('.hero-stagger');
-            window.gsap.from(heroItems, {
-              opacity: 0,
-              y: 22,
-              duration: 0.75,
-              stagger: 0.09,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-            });
-          }
-
-          if (bentoRef.current && window.ScrollTrigger) {
-            const cards = bentoRef.current.querySelectorAll('.bento-reveal');
-            window.gsap.from(cards, {
-              opacity: 0,
-              y: 28,
-              scale: 0.985,
-              duration: 0.7,
-              stagger: 0.11,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: bentoRef.current,
-                start: 'top 82%',
-                once: true,
-              },
-            });
-          }
-        });
-
-        return () => mm.revert();
-      }, []);
-
-      // Manage native manual popover toast open/close
-      const showInstallToast = useCallback(() => {
-        setToastOpen(true);
-        const pop = toastPopoverRef.current;
-        if (pop) {
-          try {
-            if (typeof pop.showPopover === 'function') {
-              if (!pop.matches(':popover-open')) pop.showPopover();
-            } else {
-              pop.classList.add(':popover-open');
-            }
-          } catch {}
-        }
-
-        // Announce via modern ariaNotify() when available, with polite live region fallback
-        if (typeof document.ariaNotify === 'function') {
-          document.ariaNotify(t.toastAriaAnnounce);
-        } else {
-          setLiveAnnouncement('');
-          requestAnimationFrame(() => setLiveAnnouncement(t.toastAriaAnnounce));
-        }
-      }, [t.toastAriaAnnounce]);
-
-      const hideInstallToast = useCallback(() => {
-        const pop = toastPopoverRef.current;
-        const wasFocusedInside = pop && pop.contains(document.activeElement);
-        if (pop) {
-          try {
-            if (typeof pop.hidePopover === 'function') {
-              if (pop.matches(':popover-open')) pop.hidePopover();
-            } else {
-              pop.classList.remove(':popover-open');
-            }
-          } catch {}
-        }
-        setToastOpen(false);
-        if (wasFocusedInside && downloadBtnRef.current) {
-          downloadBtnRef.current.focus();
-        }
-      }, []);
-
-      // Handle Download APK click: increment counter + micro-pulse + open install toast
-      const handleDownloadClick = () => {
-        const LOCAL_CLICKS_KEY = 'linkdrop_local_download_clicks';
-        try {
-          const prev = parseInt(localStorage.getItem(LOCAL_CLICKS_KEY) || '0', 10) || 0;
-          localStorage.setItem(LOCAL_CLICKS_KEY, String(prev + 1));
-        } catch {}
-
-        setDownloadCount((prev) => (prev !== null ? prev + 1 : 1));
-
-        // Micro-pulse on live stats pill
-        if (window.gsap && counterBadgeRef.current) {
-          const prefersReduced =
-            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (!prefersReduced) {
-            window.gsap.fromTo(
-              counterBadgeRef.current,
-              { scale: 1 },
-              {
-                scale: 1.1,
-                duration: 0.18,
-                ease: 'power2.out',
-                yoyo: true,
-                repeat: 1,
-                clearProps: 'transform',
-              }
-            );
-          }
-        }
-
-        showInstallToast();
-      };
-
-      const formattedCount = useMemo(() => {
-        try {
-          return new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US').format(displayCount);
-        } catch {
-          return String(displayCount);
-        }
-      }, [displayCount, lang]);
-
-      return (
-        <div className="flex min-h-dvh flex-col">
-          {/* Skip Link */}
-          <a
-            href="#main-content"
-            className="sr-only-focusable fixed start-3 top-3 z-50 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
-          >
-            {t.skipToContent}
-          </a>
-
-          {/* Polite Live Region Fallback for Screen Readers */}
-          <div className="sr-only" aria-live="polite" aria-atomic="true">
-            {liveAnnouncement}
-          </div>
-
-          {/* Minimalist Top Glass Navbar */}
-          <header className="glass-nav sticky top-0 z-30 border-b border-slate-200/75">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-              <a
-                href="#top"
-                className="inline-flex items-center gap-2.5 rounded-xl py-1 text-base font-extrabold tracking-tight text-ink transition-opacity hover:opacity-85"
-                aria-label="LinkDrop"
-              >
-                <LinkDropLogo className="h-8 w-8 rounded-lg shadow-calm-sm" />
-                <span lang="en">LinkDrop</span>
-              </a>
-
-              <div className="flex items-center gap-2 sm:gap-4">
-                <nav aria-label={t.primaryNav} className="hidden items-center gap-1 sm:flex">
-                  <a
-                    href="#features"
-                    className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-ink"
-                  >
-                    {t.navFeatures}
-                  </a>
-                  <a
-                    href="#preview"
-                    className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-ink"
-                  >
-                    {t.navPreview}
-                  </a>
-                  <a
-                    href="#install"
-                    className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-ink"
-                  >
-                    {t.navInstall}
-                  </a>
-                </nav>
-
-                {/* Seamless AR / EN Toggle */}
-                <button
-                  type="button"
-                  onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
-                  aria-label={t.langSwitchAria}
-                  className="inline-flex min-h-[2.5rem] items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-bold text-ink shadow-calm-sm transition-all hover:border-sage-400 hover:bg-sage-50 hover:text-sage-700 active:scale-[0.98]"
-                >
-                  <LucideIcon name="Globe" size={15} className="text-sage-700" />
-                  <span lang={lang === 'ar' ? 'en' : 'ar'}>{t.langSwitchFull}</span>
-                </button>
-              </div>
-            </div>
-          </header>
-
-          {/* Main Content */}
-          <main id="top" className="flex-1">
-            {/* Hero Section */}
-            <section className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:pt-20">
-              <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-                {/* Left/Start Column: Brand, Headline, CTA, Live Stats */}
-                <div
-                  ref={heroRef}
-                  className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-start"
-                >
-                  {/* Official Dark-Rounded-Square Icon */}
-                  <div className="hero-stagger mb-6">
-                    <div className="inline-block rounded-[1.5rem] shadow-icon-elevated">
-                      <LinkDropLogo className="h-[4.75rem] w-[4.75rem] rounded-[1.5rem]" decorative={false} />
-                    </div>
-                  </div>
-
-                  {/* Version & Live Download Stats Pill */}
-                  <div className="hero-stagger mb-5 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-sage-200/80 bg-sage-50/90 px-3.5 py-1.5 text-xs font-bold text-sage-700 shadow-calm-sm">
-                      <span className="h-2 w-2 rounded-full bg-sage-500" aria-hidden="true" />
-                      <span className="ltr-inline">v{version}</span>
-                    </span>
-
-                    <div
-                      ref={counterBadgeRef}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-calm-sm"
-                    >
-                      <LucideIcon name="ArrowDownToLine" size={13} className="text-sage-600" />
-                      <span className="font-extrabold tabular-nums text-ink">{formattedCount}</span>
-                      <span className="text-slate-500">{t.downloadsLabel}</span>
-                    </div>
-                  </div>
-
-                  {/* Headline */}
-                  <h1
-                    id="main-content"
-                    tabIndex={-1}
-                    className="hero-stagger mb-5 max-w-2xl text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.15]"
-                  >
-                    {t.heroTitleStart}{' '}
-                    <span className="bg-gradient-to-l from-sage-600 to-sage-500 bg-clip-text text-transparent">
-                      {t.heroTitleAccent}
-                    </span>
-                  </h1>
-
-                  {/* Subtitle */}
-                  <p className="hero-stagger mb-8 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">
-                    {t.heroSubtitle}
-                  </p>
-
-                  {/* Primary CTA + Meta */}
-                  <div className="hero-stagger flex w-full flex-col items-center gap-3.5 sm:w-auto sm:items-start">
-                    <a
-                      ref={downloadBtnRef}
-                      href="./app-release.apk"
-                      download={`LinkDrop-v${version}.apk`}
-                      onClick={handleDownloadClick}
-                      className="group inline-flex min-h-[3.5rem] w-full items-center justify-center gap-3 rounded-2xl bg-sage-500 px-7 py-3.5 text-base font-bold text-white shadow-sage-glow transition-all hover:-translate-y-0.5 hover:bg-sage-600 active:translate-y-0 sm:w-auto"
-                    >
-                      <LucideIcon
-                        name="Download"
-                        size={20}
-                        strokeWidth={2.3}
-                        className="transition-transform group-hover:translate-y-0.5"
-                      />
-                      <span>{t.downloadCta}</span>
-                      <span className="rounded-lg bg-white/20 px-2 py-0.5 text-xs font-bold ltr-inline">
-                        v{version}
-                      </span>
-                    </a>
-
-                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500 sm:justify-start">
-                      <span className="inline-flex items-center gap-1.5">
-                        <LucideIcon name="ShieldCheck" size={14} className="text-sage-600" />
-                        {t.downloadMeta}
-                      </span>
-                      <span aria-hidden="true" className="text-slate-300">•</span>
-                      <a
-                        href="#install"
-                        className="font-semibold text-sage-700 underline decoration-sage-300 underline-offset-4 transition-colors hover:decoration-sage-700"
-                      >
-                        {t.howToInstall}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right/End Column: Calm Floating Interactive Phone Mockup */}
-                <div className="lg:col-span-5">
-                  <PhoneMockup t={t} lang={lang} />
-                </div>
-              </div>
-            </section>
-
-            {/* 4-Card Bento Grid Section */}
-            <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20">
-              <div className="mx-auto mb-12 max-w-2xl text-center">
-                <span className="mb-2.5 inline-block rounded-full bg-sage-50 px-3.5 py-1 text-xs font-bold tracking-wide text-sage-700">
-                  {t.bentoEyebrow}
-                </span>
-                <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                  {t.bentoTitle}
-                </h2>
-                <p className="text-base text-slate-600">{t.bentoSubtitle}</p>
-              </div>
-
-              <ul
-                ref={bentoRef}
-                role="list"
-                className="grid grid-cols-1 gap-5 md:grid-cols-12"
-              >
-                {/* Card 1: Universal Multi-Platform Extraction (Wide 7 cols) */}
-                <li className="bento-reveal bento-card flex flex-col justify-between rounded-3xl border border-slate-200/85 p-7 shadow-calm-sm md:col-span-7">
-                  <div>
-                    <div className="mb-5 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-50 text-sage-700">
-                        <LucideIcon name="Globe2" size={24} />
-                      </div>
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">
-                        {t.bentoCards[0].tag}
-                      </span>
-                    </div>
-                    <h3 className="mb-2.5 text-xl font-bold text-ink">{t.bentoCards[0].title}</h3>
-                    <p className="text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
-                      {t.bentoCards[0].desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {t.bentoCards[0].platforms.map((platform) => (
-                      <span
-                        key={platform}
-                        lang="en"
-                        className="rounded-full border border-slate-200/80 bg-canvas px-3 py-1 text-xs font-semibold text-slate-700"
-                      >
-                        {platform}
-                      </span>
-                    ))}
-                  </div>
-                </li>
-
-                {/* Card 2: 100% On-Device & Ad-Free (5 cols) */}
-                <li className="bento-reveal bento-card flex flex-col justify-between rounded-3xl border border-slate-200/85 p-7 shadow-calm-sm md:col-span-5">
-                  <div>
-                    <div className="mb-5 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-50 text-sage-700">
-                        <LucideIcon name="Zap" size={24} />
-                      </div>
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">
-                        {t.bentoCards[1].tag}
-                      </span>
-                    </div>
-                    <h3 className="mb-2.5 text-xl font-bold text-ink">{t.bentoCards[1].title}</h3>
-                    <p className="text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
-                      {t.bentoCards[1].desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 inline-flex w-fit items-center gap-2 rounded-2xl border border-sage-200/70 bg-sage-50/75 px-3.5 py-2 text-xs font-bold text-sage-700">
-                    <LucideIcon name="Smartphone" size={15} />
-                    <span>{t.bentoCards[1].metric}</span>
-                  </div>
-                </li>
-
-                {/* Card 3: Biometric Private Vault (5 cols) */}
-                <li className="bento-reveal bento-card flex flex-col justify-between rounded-3xl border border-slate-200/85 p-7 shadow-calm-sm md:col-span-5">
-                  <div>
-                    <div className="mb-5 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-50 text-sage-700">
-                        <LucideIcon name="Fingerprint" size={24} />
-                      </div>
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">
-                        {t.bentoCards[2].tag}
-                      </span>
-                    </div>
-                    <h3 className="mb-2.5 text-xl font-bold text-ink">{t.bentoCards[2].title}</h3>
-                    <p className="text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
-                      {t.bentoCards[2].desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center gap-2.5 rounded-2xl bg-[#16181D] px-4 py-2.5 text-xs font-semibold text-white">
-                    <LucideIcon name="Lock" size={15} className="text-sage-400" />
-                    <span>{t.bentoCards[2].badge}</span>
-                  </div>
-                </li>
-
-                {/* Card 4: Timestamped Notes & Gallery Sync (Wide 7 cols) */}
-                <li className="bento-reveal bento-card flex flex-col justify-between rounded-3xl border border-slate-200/85 p-7 shadow-calm-sm md:col-span-7">
-                  <div>
-                    <div className="mb-5 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-50 text-sage-700">
-                        <LucideIcon name="FileText" size={24} />
-                      </div>
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">
-                        {t.bentoCards[3].tag}
-                      </span>
-                    </div>
-                    <h3 className="mb-2.5 text-xl font-bold text-ink">{t.bentoCards[3].title}</h3>
-                    <p className="text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
-                      {t.bentoCards[3].desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                    <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-canvas px-3.5 py-2 text-xs font-medium text-slate-700">
-                      <span className="rounded-md bg-sage-500 px-1.5 py-0.5 text-[11px] font-bold text-white ltr-inline">
-                        {t.bentoCards[3].sampleNoteTime}
-                      </span>
-                      <span>{t.bentoCards[3].sampleNoteText}</span>
-                    </div>
-                    <div className="inline-flex items-center gap-1.5 rounded-2xl border border-sage-200/70 bg-sage-50/75 px-3 py-2 text-xs font-bold text-sage-700">
-                      <LucideIcon name="Images" size={14} />
-                      <span>{t.bentoCards[3].galleryChip}</span>
-                    </div>
-                  </div>
-                </li>
-              </ul>
-            </section>
-
-            {/* Calm 3-Step Install Guide Section (Permanent Reference) */}
-            <section id="install" className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-20 pt-6 sm:px-8">
-              <div className="rounded-3xl border border-slate-200/85 bg-white p-7 shadow-calm-sm sm:p-10">
-                <div className="mx-auto mb-9 max-w-xl text-center">
-                  <span className="mb-2 inline-block rounded-full bg-sage-50 px-3.5 py-1 text-xs font-bold text-sage-700">
-                    {t.installEyebrow}
-                  </span>
-                  <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                    {t.installTitle}
-                  </h2>
-                  <p className="text-sm text-slate-600 sm:text-base">{t.installSubtitle}</p>
-                </div>
-
-                <ol role="list" className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                  {t.installSteps.map((step, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-4 rounded-2xl border border-slate-200/75 bg-canvas p-5 md:flex-col"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-500 text-sm font-extrabold text-white shadow-sage-glow"
-                      >
-                        {index + 1}
-                      </span>
-                      <div>
-                        <h3 className="mb-1 text-base font-bold text-ink">{step.title}</h3>
-                        <p className="text-sm leading-relaxed text-slate-600">{step.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </section>
-          </main>
-
-          {/* Minimalist Footer */}
-          <footer className="border-t border-slate-200/80 bg-white/80">
-            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-7 text-center text-xs text-slate-500 sm:flex-row sm:px-8 sm:text-start">
-              <div className="inline-flex items-center gap-2 font-bold text-ink">
-                <LinkDropLogo className="h-5 w-5 rounded" />
-                <span lang="en">LinkDrop</span>
-                <span aria-hidden="true" className="text-slate-300">•</span>
-                <span className="font-semibold text-sage-700 ltr-inline">v{version}</span>
-              </div>
-              <p>{t.footerNote}</p>
-            </div>
-          </footer>
-
-          {/* Persistent Manual Popover Toast / Drawer on Download Click */}
-          <div role="region" aria-label={t.toastRegionLabel}>
-            <div
-              ref={toastPopoverRef}
-              id="install-guide-toast"
-              popover="manual"
-              className="install-toast-popover"
-            >
-              <div className="rounded-3xl border border-slate-200/90 bg-white/95 p-5 shadow-calm-lg backdrop-blur-xl">
-                <div className="mb-3.5 flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sage-50 text-sage-700">
-                      <LucideIcon name="CheckCircle2" size={20} />
-                    </div>
-                    <div>
-                      <p className="text-sm font-extrabold text-ink">{t.toastTitle}</p>
-                      <p className="text-xs text-slate-500">{t.toastSubtitle}</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    popovertarget="install-guide-toast"
-                    popovertargetaction="hide"
-                    onClick={hideInstallToast}
-                    aria-label={t.toastClose}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-ink"
-                  >
-                    <LucideIcon name="X" size={16} />
-                  </button>
-                </div>
-
-                <ol role="list" className="space-y-2">
-                  {t.toastSteps.map((stepText, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-center gap-2.5 rounded-xl bg-canvas px-3 py-2 text-xs font-medium text-slate-700"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage-500 text-[11px] font-bold text-white"
-                      >
-                        {idx + 1}
-                      </span>
-                      <span>{stepText}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </div>
+    <!-- Feature Highlights (5 Real User Benefits) -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span id="features-eyebrow" class="section-eyebrow">مصمم للاستخدام اليومي</span>
+          <h2 id="features-title" class="section-title">ميزات عملية بدون تعقيد أو إعلانات</h2>
+          <p id="features-subtitle" class="section-subtitle">
+            كل ما تحتاجه لحفظ محتواك المفضل وتشغيله وقتما تشاء، بسرعة وخصوصية كاملة على جهازك.
+          </p>
         </div>
-      );
-    }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
-  </script>
+        <ul class="features-grid">
+          <li class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m4.9 4.9 14.2 14.2" />
+              </svg>
+            </div>
+            <h3 id="feature-title-0" class="feature-title">تجربة خالية تماماً من الإعلانات</h3>
+            <p id="feature-desc-0" class="feature-desc">لا نوافذ منبثقة، لا إعلانات مزعجة، ولا تتبع. واجهة نظيفة وسريعة تركز على تحميل ملفاتك فقط.</p>
+          </li>
+
+          <li class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+              </svg>
+            </div>
+            <h3 id="feature-title-1" class="feature-title">مشاركة مباشرة من أي تطبيق</h3>
+            <p id="feature-desc-1" class="feature-desc">اضغط «مشاركة» من يوتيوب، إنستغرام، تيك توك، فيسبوك أو X واختر LinkDrop ليبدأ الاستخراج فوراً.</p>
+            <div class="platform-tags" lang="en">
+              <span class="platform-tag">YouTube</span>
+              <span class="platform-tag">Instagram</span>
+              <span class="platform-tag">TikTok</span>
+              <span class="platform-tag">Facebook</span>
+              <span class="platform-tag">X</span>
+            </div>
+          </li>
+
+          <li class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3 id="feature-title-2" class="feature-title">خزنة سرية محمية بالبصمة</h3>
+            <p id="feature-desc-2" class="feature-desc">احفظ الفيديوهات الخاصة داخل مساحة معزولة ومخفية عن معرض الصور، لا تُفتح إلا ببصمتك أو رمز PIN.</p>
+          </li>
+
+          <li class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2" />
+                <path d="m10 9 5 3-5 3V9Z" />
+              </svg>
+            </div>
+            <h3 id="feature-title-3" class="feature-title">تحميل سلس للفيديو HD والصوت</h3>
+            <p id="feature-desc-3" class="feature-desc">اختر الدقة المناسبة حتى 1080p بتشغيل سلس بدون تقطيع، أو استخرج الصوت النقي بصيغة M4A مباشرة.</p>
+          </li>
+
+          <li class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h.01" />
+                <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+                <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+                <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+                <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+                <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+                <path d="m2 2 20 20" />
+              </svg>
+            </div>
+            <h3 id="feature-title-4" class="feature-title">تشغيل كامل بدون إنترنت</h3>
+            <p id="feature-desc-4" class="feature-desc">شغّل فيديوهاتك وصوتياتك المحفوظة في أي وقت عبر المشغل المدمج حتى عند انقطاع الاتصال تماماً.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Automated Bilingual What's New & Version History -->
+    <section id="whats-new" class="section whats-new-section">
+      <div class="container">
+        <div class="section-header">
+          <span id="whats-new-eyebrow" class="section-eyebrow">آخر التحديثات</span>
+          <h2 id="whats-new-title" class="section-title">ما الجديد في الإصدار v1.8.0</h2>
+          <p id="whats-new-subtitle" class="section-subtitle">
+            ملخص واضح لأهم الإضافات والتحسينات في أحدث إصدار من LinkDrop.
+          </p>
+        </div>
+
+        <article class="release-card">
+          <div class="release-columns">
+            <div>
+              <h3 class="release-group-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+                <span id="whats-new-features-heading">الميزات الجديدة</span>
+              </h3>
+              <ul id="whats-new-features-list" class="release-list"></ul>
+            </div>
+
+            <div>
+              <h3 class="release-group-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span id="whats-new-fixes-heading">التحسينات وإصلاح الأخطاء</span>
+              </h3>
+              <ul id="whats-new-fixes-list" class="release-list"></ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Collapsible Version History -->
+        <details class="history-disclosure">
+          <summary class="history-summary">
+            <span class="history-summary-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span id="history-summary-label">سجل الإصدارات السابقة</span>
+            </span>
+            <svg class="abi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div id="history-list" class="history-body"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 3-Step Install Section -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span id="install-eyebrow" class="section-eyebrow">تثبيت مباشر</span>
+          <h2 id="install-title" class="section-title">ثبّت التطبيق في 3 خطوات</h2>
+          <p id="install-subtitle" class="section-subtitle">
+            ملف APK رسمي وموقّع جاهز للتثبيت المباشر على أندرويد.
+          </p>
+        </div>
+
+        <ol class="install-grid">
+          <li class="install-step">
+            <span class="step-number tabular-nums" aria-hidden="true">1</span>
+            <h3 id="install-title-0" class="step-title">حمّل ملف APK</h3>
+            <p id="install-desc-0" class="step-desc">اضغط على زر التحميل أعلاه لحفظ النسخة المناسبة لهاتفك.</p>
+          </li>
+          <li class="install-step">
+            <span class="step-number tabular-nums" aria-hidden="true">2</span>
+            <h3 id="install-title-1" class="step-title">اسمح بالتثبيت من المتصفح</h3>
+            <p id="install-desc-1" class="step-desc">عند فتح الملف، فعّل خيار «السماح من هذا المصدر» لمرة واحدة إذا طلب أندرويد ذلك.</p>
+          </li>
+          <li class="install-step">
+            <span class="step-number tabular-nums" aria-hidden="true">3</span>
+            <h3 id="install-title-2" class="step-title">افتح LinkDrop وابدأ الحفظ</h3>
+            <p id="install-desc-2" class="step-desc">اضغط «تثبيت» واستمتع بتحميل وتشغيل ملفاتك بدون إعلانات.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" rx="24" fill="#16181D" />
+          <rect x="26.7" y="21.8" width="46.6" height="21" rx="10.5" fill="none" stroke="#4E9F8B" stroke-width="6.6" />
+          <path d="M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z" fill="#4E9F8B" />
+          <path d="M50 57.2v15.8m-6.8-6.8L50 73l6.8-6.8" fill="none" stroke="#16181D" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span lang="en">LinkDrop</span>
+        <span aria-hidden="true">•</span>
+        <span id="footer-version" class="ltr-inline">v1.8.0</span>
+      </div>
+
+      <p id="footer-note">تطبيق أندرويد مجاني وخالٍ من الإعلانات يعمل مباشرة على جهازك.</p>
+
+      <div class="footer-links">
+        <a id="footer-releases-link" href="https://github.com/Mohamed-Amosh0/LinkDrop/releases" target="_blank" rel="noopener noreferrer">إصدارات GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Started & Mirror Fallback Toast -->
+  <aside id="download-toast" class="download-toast" role="status" aria-live="polite" hidden>
+    <div class="toast-head">
+      <div>
+        <p id="toast-title" class="toast-title">بدأ تحميل LinkDrop</p>
+        <p id="toast-sub" class="toast-sub">افتح الملف بعد اكتمال التنزيل لتثبيته على هاتفك.</p>
+      </div>
+      <button id="toast-close" type="button" class="toast-close" aria-label="إغلاق الإشعار">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+    <p class="toast-fallback">
+      <span id="toast-mirror-prompt">لم يبدأ التحميل؟</span>
+      <a id="toast-mirror-link" href="./app-arm64-v8a-release.apk" download class="inline-link">استخدم الرابط الاحتياطي المباشر</a>
+    </p>
+  </aside>
+
+  <script src="./app.js" defer></script>
 </body>
 </html>
