@@ -8,6 +8,11 @@
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
+  "apk_sizes": {
+    "arm64-v8a": 31867613,
+    "armeabi-v7a": 29422099,
+    "universal": 83882759
+  },
   "sha256": {
     "universal": "19311d1913bd45ace21f2b3574a0ee5b3ab036063366f6791c5985f3d413cc72",
     "arm64-v8a": "b5238749c51db8dc9ac36e740ecc3d6a35f9bc6d55dd3fc332d9c59e41e9ac73",
@@ -15,34 +20,69 @@
   },
   "features": {
     "en": [
-      "New Curated Color Themes with live previews—pick from Emerald & Burgundy, Midnight Gold, Terracotta & Teal, Plum & Sage, or keep your own custom accent color in both Light and Dark mode.",
-      "Much smaller and faster app updates that automatically download the lightest package made for your phone.",
-      "Update alerts now arrive in your chosen app language (English or Arabic) as soon as a new release is ready."
+      "Curated multi-color themes with live previews—pick from Emerald & Burgundy, Midnight Gold, Terracotta & Teal, or Plum & Sage, or keep your own custom accent color in both Light and Dark mode.",
+      "Faster downloads and up to 70% smaller app updates that automatically pick the lightest package made for your phone.",
+      "Update alerts now arrive in your chosen language (English or Arabic) as soon as a new release is ready."
     ],
     "ar": [
-      "سمات ألوان جديدة ومختارة مع معاينة مباشرة—اختر بين الأخضر مع النبيتي والبيج، الكحلي والذهبي، التركواز والطوبي، البرقوقي والأخضر الهادئ، أو احتفظ بلونك المخصص في الوضعين الفاتح والداكن.",
-      "تحديثات أصغر حجماً وأسرع بكثير يتم تنزيلها تلقائياً بالنسخة الأنسب لهاتفك.",
-      "إشعارات التحديثات أصبحت تصلك بلغة التطبيق التي اخترتها (العربية أو الإنجليزية) فور توفر الإصدار الجديد."
+      "سمات ألوان متعددة ومختارة مع معاينة مباشرة—اختر بين الأخضر مع النبيتي والبيج، الكحلي والذهبي، التركواز والطوبي، أو البرقوقي والأخضر الهادئ، أو احتفظ بلونك المخصص في الوضعين الفاتح والداكن.",
+      "تنزيلات أسرع وتحديثات أصغر حجماً بنسبة تصل إلى 70% تختار تلقائياً النسخة الأخف والأسرع لهاتفك.",
+      "إشعارات التحديثات أصبحت تصلك باللغة التي اخترتها (العربية أو الإنجليزية) فور توفر الإصدار الجديد."
     ]
   },
   "fixes": {
     "en": [
-      "Saved photos now go straight into your Pictures gallery, and Android phones no longer ask for unnecessary media permissions.",
-      "Audio downloads now show and save in their true high-quality formats (M4A and WebM), and Wi-Fi Only mode now pauses downloads when you are on mobile data.",
-      "Stronger Private Vault protection requiring your current PIN or fingerprint before changing your PIN, plus faster startup, smoother scrolling, and quicker Instagram link fetching."
+      "Reliable Gallery and Studio saving across Android 10–15—saved photos and videos appear right away in your phone gallery without unnecessary permission prompts.",
+      "Audio downloads now save as true high-quality M4A files, and Wi-Fi Only mode reliably pauses downloads when you are on mobile data.",
+      "Stronger Private Vault PIN security requiring your current PIN or fingerprint before changing it, plus faster app launch and smoother scrolling."
     ],
     "ar": [
-      "الصور المحفوظة أصبحت تُحفظ مباشرة في معرض الصور دون طلب أذونات وسائط غير ضرورية على هواتف أندرويد.",
-      "تنزيلات الصوت أصبحت تُعرض وتُحفظ بصيغتها الحقيقية عالية الجودة (M4A و WebM)، وخيار التنزيل عبر Wi-Fi فقط أصبح يعمل بدقة عند استخدام بيانات الهاتف.",
-      "حماية أقوى للخزنة الخاصة مع التحقق من الرمز الحالي أو البصمة قبل تغيير الرمز، إلى جانب فتح أسرع للتطبيق وتمرير أكثر سلاسة وجلب أسرع لروابط إنستغرام."
+      "حفظ موثوق ومباشر في المعرض والاستوديو عبر هواتف أندرويد 10 إلى 15—تظهر الصور والفيديوهات المحفوظة فوراً في معرض هاتفك دون طلب أذونات غير ضرورية.",
+      "تنزيلات الصوت أصبحت تُحفظ كملفات M4A حقيقية عالية الجودة، وخيار التنزيل عبر Wi-Fi فقط يعمل بدقة عند استخدام بيانات الهاتف.",
+      "أمان أقوى لرمز الخزنة السرية عبر التحقق من الرمز الحالي أو البصمة قبل تغييره، إلى جانب فتح أسرع للتطبيق وتمرير أكثر سلاسة."
     ]
   },
   "release_notes": {
-    "en": "• New Curated Color Themes with live previews in Light & Dark mode (Emerald & Burgundy, Midnight Gold, Terracotta & Teal, Plum & Sage) alongside your custom accent picker.\n• Up to 70% smaller and faster app updates tailored to your phone.\n• Localized update alerts in English or Arabic the moment a new version is live.\n• Accurate M4A and WebM audio saving, proper Pictures gallery saving for photos, working Wi-Fi Only mode, and stronger Private Vault PIN protection.\n• Faster app launch, quicker Instagram fetching, and smoother scrolling.",
-    "ar": "• سمات ألوان جاهزة جديدة مع معاينة مباشرة للوضعين الفاتح والداكن (أخضر مع نبيتي وبيج، كحلي وذهبي، تركواز وطوبي، برقوقي وأخضر هادئ) مع الاحتفاظ باختيار اللون المخصص.\n• تحديثات أصغر حجماً وأسرع بنسبة تصل إلى 70% ومصممة خصيصاً لهاتفك.\n• إشعارات تحديثات باللغة العربية أو الإنجليزية حسب لغتك فور إطلاق الإصدار الجديد.\n• حفظ الصوت بصيغته الحقيقية (M4A و WebM)، وحفظ الصور مباشرة في المعرض، وتفعيل وضع التنزيل عبر Wi-Fi فقط، وحماية أقوى لرمز الخزنة الخاصة.\n• فتح أسرع للتطبيق، وجلب أسرع لروابط إنستغرام، وتمرير أكثر سلاسة."
+    "en": "• Curated multi-color themes with live previews in Light & Dark mode alongside your custom accent color.\n• Faster downloads and up to 70% smaller app updates tailored to your phone.\n• Reliable Gallery and Studio saving across Android 10–15 without unnecessary permission prompts.\n• True high-quality M4A audio files and working Wi-Fi Only mode.\n• Stronger Private Vault PIN security, localized update alerts, faster launch, and smoother scrolling.",
+    "ar": "• سمات ألوان متعددة ومختارة مع معاينة مباشرة للوضعين الفاتح والداكن مع الاحتفاظ بلونك المخصص.\n• تنزيلات أسرع وتحديثات أصغر حجماً بنسبة تصل إلى 70% ومصممة خصيصاً لهاتفك.\n• حفظ موثوق ومباشر في المعرض والاستوديو عبر أندرويد 10 إلى 15 دون أذونات غير ضرورية.\n• حفظ الصوت كملفات M4A حقيقية عالية الجودة وتفعيل وضع التنزيل عبر Wi-Fi فقط.\n• أمان أقوى لرمز الخزنة السرية، وإشعارات تحديثات بلغتك، وفتح أسرع للتطبيق وتمرير أكثر سلاسة."
   },
-  "release_notes_en": "• New Curated Color Themes with live previews in Light & Dark mode (Emerald & Burgundy, Midnight Gold, Terracotta & Teal, Plum & Sage) alongside your custom accent picker.\n• Up to 70% smaller and faster app updates tailored to your phone.\n• Localized update alerts in English or Arabic the moment a new version is live.\n• Accurate M4A and WebM audio saving, proper Pictures gallery saving for photos, working Wi-Fi Only mode, and stronger Private Vault PIN protection.\n• Faster app launch, quicker Instagram fetching, and smoother scrolling.",
-  "release_notes_ar": "• سمات ألوان جاهزة جديدة مع معاينة مباشرة للوضعين الفاتح والداكن (أخضر مع نبيتي وبيج، كحلي وذهبي، تركواز وطوبي، برقوقي وأخضر هادئ) مع الاحتفاظ باختيار اللون المخصص.\n• تحديثات أصغر حجماً وأسرع بنسبة تصل إلى 70% ومصممة خصيصاً لهاتفك.\n• إشعارات تحديثات باللغة العربية أو الإنجليزية حسب لغتك فور إطلاق الإصدار الجديد.\n• حفظ الصوت بصيغته الحقيقية (M4A و WebM)، وحفظ الصور مباشرة في المعرض، وتفعيل وضع التنزيل عبر Wi-Fi فقط، وحماية أقوى لرمز الخزنة الخاصة.\n• فتح أسرع للتطبيق، وجلب أسرع لروابط إنستغرام، وتمرير أكثر سلاسة.",
+  "release_notes_en": "• Curated multi-color themes with live previews in Light & Dark mode alongside your custom accent color.\n• Faster downloads and up to 70% smaller app updates tailored to your phone.\n• Reliable Gallery and Studio saving across Android 10–15 without unnecessary permission prompts.\n• True high-quality M4A audio files and working Wi-Fi Only mode.\n• Stronger Private Vault PIN security, localized update alerts, faster launch, and smoother scrolling.",
+  "release_notes_ar": "• سمات ألوان متعددة ومختارة مع معاينة مباشرة للوضعين الفاتح والداكن مع الاحتفاظ بلونك المخصص.\n• تنزيلات أسرع وتحديثات أصغر حجماً بنسبة تصل إلى 70% ومصممة خصيصاً لهاتفك.\n• حفظ موثوق ومباشر في المعرض والاستوديو عبر أندرويد 10 إلى 15 دون أذونات غير ضرورية.\n• حفظ الصوت كملفات M4A حقيقية عالية الجودة وتفعيل وضع التنزيل عبر Wi-Fi فقط.\n• أمان أقوى لرمز الخزنة السرية، وإشعارات تحديثات بلغتك، وفتح أسرع للتطبيق وتمرير أكثر سلاسة.",
+  "history": [
+    {
+      "version": "v1.8.4",
+      "isCurrent": true,
+      "notes": {
+        "en": [
+          "Curated multi-color themes with live previews in Light and Dark mode.",
+          "Faster downloads and up to 70% smaller updates tailored to your phone.",
+          "Reliable Gallery and Studio saving across Android 10–15.",
+          "True high-quality M4A audio saving and stronger Private Vault PIN security."
+        ],
+        "ar": [
+          "سمات ألوان متعددة ومختارة مع معاينة مباشرة في الوضعين الفاتح والداكن.",
+          "تنزيلات أسرع وتحديثات أصغر حجماً بنسبة تصل إلى 70% ومصممة لهاتفك.",
+          "حفظ موثوق ومباشر في المعرض والاستوديو عبر هواتف أندرويد 10 إلى 15.",
+          "حفظ الصوت كملفات M4A حقيقية عالية الجودة وأمان أقوى لرمز الخزنة السرية."
+        ]
+      }
+    },
+    {
+      "version": "v1.8.3",
+      "notes": {
+        "en": [
+          "Instant update alerts even when LinkDrop is closed—tap to update right away.",
+          "Upgraded in-app video player with 10-second skip controls and automatic widescreen rotation.",
+          "Fixed duplicate download notifications so each download shows one clean notification."
+        ],
+        "ar": [
+          "إشعارات فورية للتحديثات حتى عند إغلاق التطبيق—اضغط للتحديث مباشرة.",
+          "تطوير مشغل الفيديو داخل التطبيق بأزرار تقديم وترجيع 10 ثوانٍ وتدوير تلقائي بملء الشاشة.",
+          "إصلاح تكرار إشعارات التنزيل لعرض إشعار واحد فقط لكل تنزيل."
+        ]
+      }
+    }
+  ],
   "force_update": false,
   "download_sha256": "19311d1913bd45ace21f2b3574a0ee5b3ab036063366f6791c5985f3d413cc72",
   "apk_sha256": {

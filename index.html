@@ -110,7 +110,7 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-meta-row">
-            <span id="hero-version-pill" class="metric-pill metric-pill--version ltr-inline">v1.8.0</span>
+            <span id="hero-version-pill" class="metric-pill metric-pill--version ltr-inline">v1.8.4</span>
 
             <span class="metric-pill" aria-live="polite">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -133,8 +133,8 @@
           <div class="download-box">
             <a
               id="primary-download-btn"
-              href="./app-release.apk"
-              download="app-release.apk"
+              href="./app-arm64-v8a-release.apk"
+              download="LinkDrop-v1.8.4-arm64-v8a.apk"
               class="primary-download-btn"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -143,8 +143,33 @@
                 <path d="M5 21h14" />
               </svg>
               <span id="primary-download-label">تحميل LinkDrop للأندرويد</span>
-              <span id="primary-download-version" class="btn-version-tag ltr-inline">v1.8.0</span>
+              <span id="primary-download-version" class="btn-version-tag ltr-inline">v1.8.4 • ~32 MB</span>
             </a>
+
+            <p class="download-fallback-row">
+              <span id="fallback-prompt">جهاز قديم أو محاكي؟</span>
+              <span class="fallback-links-group">
+                <a
+                  id="secondary-universal-link"
+                  href="./app-release.apk"
+                  download="LinkDrop-v1.8.4-universal.apk"
+                  class="fallback-link"
+                >
+                  <span id="secondary-universal-label">النسخة الشاملة</span>
+                  <span id="secondary-universal-size" class="fallback-size ltr-inline">(~80 MB)</span>
+                </a>
+                <span class="fallback-sep" aria-hidden="true">·</span>
+                <a
+                  id="secondary-armv7-link"
+                  href="./app-armeabi-v7a-release.apk"
+                  download="LinkDrop-v1.8.4-armeabi-v7a.apk"
+                  class="fallback-link"
+                >
+                  <span id="secondary-armv7-label" class="ltr-inline">armeabi-v7a</span>
+                  <span id="secondary-armv7-size" class="fallback-size ltr-inline">(~29 MB)</span>
+                </a>
+              </span>
+            </p>
 
             <div class="download-submeta">
               <span class="download-submeta-item">
@@ -157,12 +182,12 @@
               <span aria-hidden="true">•</span>
               <span id="meta-free">مجاني وبدون إعلانات</span>
               <span aria-hidden="true">•</span>
-              <a id="meta-install-link" href="#install" class="inline-link">دليل التثبيت</a>
+              <button id="open-install-guide-btn" type="button" class="inline-link">دليل التثبيت</button>
             </div>
 
             <details class="abi-disclosure">
               <summary class="abi-summary">
-                <span id="abi-summary-label">خيارات المعالج وروابط بديلة</span>
+                <span id="abi-summary-label">جميع النسخ والتحقق من الملفات</span>
                 <svg class="abi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
@@ -415,7 +440,7 @@
       <div class="container">
         <div class="section-header">
           <span id="whats-new-eyebrow" class="section-eyebrow">آخر التحديثات</span>
-          <h2 id="whats-new-title" class="section-title">ما الجديد في الإصدار v1.8.0</h2>
+          <h2 id="whats-new-title" class="section-title">ما الجديد في الإصدار v1.8.4</h2>
           <p id="whats-new-subtitle" class="section-subtitle">
             ملخص واضح لأهم الإضافات والتحسينات في أحدث إصدار من LinkDrop.
           </p>
@@ -431,7 +456,11 @@
                 </svg>
                 <span id="whats-new-features-heading">الميزات الجديدة</span>
               </h3>
-              <ul id="whats-new-features-list" class="release-list"></ul>
+              <ul id="whats-new-features-list" class="release-list">
+                <li class="release-item"><span class="release-bullet" aria-hidden="true"></span><span>سمات ألوان متعددة ومختارة مع معاينة مباشرة في الوضعين الفاتح والداكن إلى جانب لونك المخصص.</span></li>
+                <li class="release-item"><span class="release-bullet" aria-hidden="true"></span><span>تنزيلات أسرع وتحديثات أصغر حجماً بنسبة تصل إلى 70% تختار تلقائياً النسخة الأخف لهاتفك.</span></li>
+                <li class="release-item"><span class="release-bullet" aria-hidden="true"></span><span>إشعارات التحديثات أصبحت تصلك بلغتك المفضلة فور توفر إصدار جديد.</span></li>
+              </ul>
             </div>
 
             <div>
@@ -441,7 +470,11 @@
                 </svg>
                 <span id="whats-new-fixes-heading">التحسينات وإصلاح الأخطاء</span>
               </h3>
-              <ul id="whats-new-fixes-list" class="release-list"></ul>
+              <ul id="whats-new-fixes-list" class="release-list">
+                <li class="release-item"><span class="release-bullet" aria-hidden="true"></span><span>حفظ موثوق ومباشر في المعرض والاستوديو عبر هواتف أندرويد 10 إلى 15 دون أذونات غير ضرورية.</span></li>
+                <li class="release-item"><span class="release-bullet" aria-hidden="true"></span><span>تنزيلات الصوت أصبحت تُحفظ كملفات M4A حقيقية عالية الجودة، مع تفعيل وضع Wi-Fi فقط بدقة.</span></li>
+                <li class="release-item"><span class="release-bullet" aria-hidden="true"></span><span>أمان أقوى لرمز الخزنة السرية عبر التحقق من الرمز الحالي أو البصمة قبل تغييره.</span></li>
+              </ul>
             </div>
           </div>
         </article>
@@ -478,19 +511,45 @@
 
         <ol class="install-grid">
           <li class="install-step">
-            <span class="step-number tabular-nums" aria-hidden="true">1</span>
-            <h3 id="install-title-0" class="step-title">حمّل ملف APK</h3>
-            <p id="install-desc-0" class="step-desc">اضغط على زر التحميل أعلاه لحفظ النسخة المناسبة لهاتفك.</p>
+            <div class="install-step-head">
+              <span class="step-number tabular-nums" aria-hidden="true">1</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="M12 11v6" />
+                  <path d="m9.5 14.5 2.5 2.5 2.5-2.5" />
+                </svg>
+              </span>
+            </div>
+            <h3 id="install-title-0" class="step-title">افتح ملف LinkDrop المحمّل</h3>
+            <p id="install-desc-0" class="step-desc">افتح ملف LinkDrop بعد اكتمال التنزيل من قائمة تنزيلات المتصفح أو شريط الإشعارات.</p>
           </li>
           <li class="install-step">
-            <span class="step-number tabular-nums" aria-hidden="true">2</span>
-            <h3 id="install-title-1" class="step-title">اسمح بالتثبيت من المتصفح</h3>
-            <p id="install-desc-1" class="step-desc">عند فتح الملف، فعّل خيار «السماح من هذا المصدر» لمرة واحدة إذا طلب أندرويد ذلك.</p>
+            <div class="install-step-head">
+              <span class="step-number tabular-nums" aria-hidden="true">2</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+            </div>
+            <h3 id="install-title-1" class="step-title">اسمح بالتثبيت من هذا المصدر</h3>
+            <p id="install-desc-1" class="step-desc">اضغط <strong>الإعدادات ← السماح من هذا المصدر</strong> إذا طلب أندرويد ذلك.</p>
           </li>
           <li class="install-step">
-            <span class="step-number tabular-nums" aria-hidden="true">3</span>
-            <h3 id="install-title-2" class="step-title">افتح LinkDrop وابدأ الحفظ</h3>
-            <p id="install-desc-2" class="step-desc">اضغط «تثبيت» واستمتع بتحميل وتشغيل ملفاتك بدون إعلانات.</p>
+            <div class="install-step-head">
+              <span class="step-number tabular-nums" aria-hidden="true">3</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+            </div>
+            <h3 id="install-title-2" class="step-title">ثبّت وافتح LinkDrop</h3>
+            <p id="install-desc-2" class="step-desc">اضغط <strong>تثبيت</strong> ثم افتح LinkDrop وابدأ الحفظ والتشغيل بدون إعلانات.</p>
           </li>
         </ol>
       </div>
@@ -530,7 +589,7 @@
         </svg>
         <span lang="en">LinkDrop</span>
         <span aria-hidden="true">•</span>
-        <span id="footer-version" class="ltr-inline">v1.8.0</span>
+        <span id="footer-version" class="ltr-inline">v1.8.4</span>
       </div>
 
       <p id="footer-note">تطبيق أندرويد مجاني وخالٍ من الإعلانات يعمل مباشرة على جهازك.</p>
@@ -541,25 +600,89 @@
     </div>
   </footer>
 
-  <!-- Download Started & Mirror Fallback Toast -->
-  <aside id="download-toast" class="download-toast" role="status" aria-live="polite" hidden>
-    <div class="toast-head">
-      <div>
-        <p id="toast-title" class="toast-title">بدأ تحميل LinkDrop</p>
-        <p id="toast-sub" class="toast-sub">افتح الملف بعد اكتمال التنزيل لتثبيته على هاتفك.</p>
+  <!-- 3-Step Visual Sideload Installation Guide Modal -->
+  <dialog id="install-guide-dialog" class="install-dialog" closedby="any" aria-labelledby="install-modal-title">
+    <div class="install-dialog-surface">
+      <div class="install-dialog-header">
+        <div class="install-dialog-head-copy">
+          <div class="install-dialog-badge-row">
+            <span class="install-dialog-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+            </span>
+            <span id="install-modal-file-pill" class="install-dialog-file-pill ltr-inline">LinkDrop v1.8.4 • ~32 MB</span>
+          </div>
+          <h1 id="install-modal-title" class="install-dialog-title">بدأ تحميل LinkDrop — ثبّته في 3 خطوات</h1>
+          <p id="install-modal-subtitle" class="install-dialog-subtitle">اتبع هذه الخطوات السريعة بعد اكتمال التنزيل:</p>
+        </div>
+
+        <button id="install-modal-close" type="button" class="install-dialog-close" aria-label="إغلاق نافذة التثبيت">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
       </div>
-      <button id="toast-close" type="button" class="toast-close" aria-label="إغلاق الإشعار">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        </svg>
-      </button>
+
+      <ol class="install-modal-steps">
+        <li class="install-modal-step">
+          <span class="install-modal-step-num tabular-nums" aria-hidden="true">1</span>
+          <div class="install-modal-step-body">
+            <h2 id="modal-step-title-0" class="install-modal-step-title">افتح ملف LinkDrop المحمّل</h2>
+            <p id="modal-step-desc-0" class="install-modal-step-desc">افتح ملف LinkDrop من قائمة تنزيلات المتصفح أو شريط الإشعارات.</p>
+          </div>
+          <span class="install-modal-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M12 11v6" />
+              <path d="m9.5 14.5 2.5 2.5 2.5-2.5" />
+            </svg>
+          </span>
+        </li>
+
+        <li class="install-modal-step">
+          <span class="install-modal-step-num tabular-nums" aria-hidden="true">2</span>
+          <div class="install-modal-step-body">
+            <h2 id="modal-step-title-1" class="install-modal-step-title">اسمح بالتثبيت من هذا المصدر</h2>
+            <p id="modal-step-desc-1" class="install-modal-step-desc">اضغط <strong>الإعدادات ← السماح من هذا المصدر</strong> إذا طلب أندرويد ذلك.</p>
+          </div>
+          <span class="install-modal-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+        </li>
+
+        <li class="install-modal-step">
+          <span class="install-modal-step-num tabular-nums" aria-hidden="true">3</span>
+          <div class="install-modal-step-body">
+            <h2 id="modal-step-title-2" class="install-modal-step-title">ثبّت وافتح LinkDrop</h2>
+            <p id="modal-step-desc-2" class="install-modal-step-desc">اضغط <strong>تثبيت</strong> ثم افتح LinkDrop وابدأ الحفظ.</p>
+          </div>
+          <span class="install-modal-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+        </li>
+      </ol>
+
+      <div class="install-dialog-footer">
+        <p class="install-dialog-retry">
+          <span id="modal-retry-prompt">لم يبدأ التحميل؟</span>
+          <a id="modal-retry-link" href="./app-arm64-v8a-release.apk" download="LinkDrop-v1.8.4-arm64-v8a.apk" class="inline-link">أعد التحميل المباشر</a>
+        </p>
+
+        <button id="install-modal-done" type="button" class="install-dialog-done" autofocus>حسناً</button>
+      </div>
     </div>
-    <p class="toast-fallback">
-      <span id="toast-mirror-prompt">لم يبدأ التحميل؟</span>
-      <a id="toast-mirror-link" href="./app-release.apk" download="app-release.apk" class="inline-link">استخدم الرابط الاحتياطي المباشر</a>
-    </p>
-  </aside>
+  </dialog>
 
   <script src="./app.js" defer></script>
 </body>

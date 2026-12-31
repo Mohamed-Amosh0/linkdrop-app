@@ -160,6 +160,10 @@ button {
   outline-offset: 2px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .ltr-inline {
   direction: ltr;
   unicode-bidi: isolate;
@@ -477,16 +481,17 @@ html[lang="ar"] .hero-title {
 /* Download Action Area */
 .download-box {
   width: 100%;
-  max-width: 440px;
+  max-width: 540px;
 }
 
 .primary-download-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
   width: 100%;
-  min-block-size: 52px;
+  min-block-size: 54px;
   padding: 12px 22px;
   border-radius: var(--radius-md);
   background-color: var(--accent);
@@ -499,7 +504,7 @@ html[lang="ar"] .hero-title {
 @media (min-width: 480px) {
   .primary-download-btn {
     width: auto;
-    min-inline-size: 280px;
+    min-inline-size: 310px;
   }
 }
 
@@ -519,15 +524,62 @@ html[lang="ar"] .hero-title {
 }
 
 .btn-version-tag {
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
   background-color: rgba(0, 0, 0, 0.16);
   font-size: 0.75rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 :root[data-theme="light"] .btn-version-tag {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Subtle Secondary Universal & armeabi-v7a Fallback Line */
+.download-fallback-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-block-start: 10px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.fallback-links-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.fallback-link:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-text);
+}
+
+.fallback-size {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.fallback-sep {
+  color: var(--border-strong);
+  user-select: none;
 }
 
 .download-submeta {
@@ -660,6 +712,26 @@ html[lang="ar"] .hero-title {
 .abi-desc {
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+.abi-size-pill {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.abi-sha {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .abi-actions {
@@ -1313,6 +1385,13 @@ html[lang="ar"] .hero-title {
   gap: 10px;
 }
 
+.install-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .step-number {
   width: 28px;
   height: 28px;
@@ -1327,6 +1406,23 @@ html[lang="ar"] .hero-title {
   justify-content: center;
 }
 
+.step-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
 .step-title {
   font-size: 0.975rem;
   font-weight: 700;
@@ -1337,6 +1433,12 @@ html[lang="ar"] .hero-title {
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+.step-desc strong,
+.install-modal-step-desc strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -1466,64 +1568,297 @@ html[lang="ar"] .ad-slot-label {
 }
 
 /* ==========================================================================
-   Download Helper Toast
+   3-Step Visual Sideload Installation Guide Modal (<dialog>)
+   Follows Modern Web Guidance: native <dialog>, closedby="any", top-layer
+   transitions with @starting-style & discrete display/overlay, and CSS
+   overscroll-behavior scroll containment.
    ========================================================================== */
-.download-toast {
-  position: fixed;
-  inset-block-end: 20px;
-  inset-inline-end: 20px;
-  z-index: 60;
-  width: min(calc(100vw - 32px), 380px);
-  background-color: var(--bg-surface);
+.install-dialog {
+  margin: auto;
+  padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 18px;
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  width: min(calc(100vw - 28px), 500px);
+  max-height: calc(100dvh - 32px);
   box-shadow: var(--shadow-toast);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
 }
 
-.download-toast[hidden] {
-  display: none;
+@media (prefers-reduced-motion: no-preference) {
+  .install-dialog {
+    transform: translateY(10px) scale(0.97);
+  }
 }
 
-.toast-head {
+.install-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.install-dialog::backdrop {
+  background-color: rgba(6, 8, 12, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.install-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  .install-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .install-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    .install-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+}
+
+.install-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(6, 8, 12, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+:root[data-theme="light"] .install-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+@starting-style {
+  .install-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgba(6, 8, 12, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-dialog,
+  .install-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.install-dialog-surface {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 480px) {
+  .install-dialog-surface {
+    padding: 26px;
+  }
+}
+
+.install-dialog-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-block-end: 10px;
+  gap: 14px;
 }
 
-.toast-title {
-  font-size: 0.925rem;
-  font-weight: 700;
-  color: var(--text-primary);
+.install-dialog-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
-.toast-sub {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  margin-block-start: 2px;
+.install-dialog-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 4px;
 }
 
-.toast-close {
+.install-dialog-icon {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: 8px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
+  flex-shrink: 0;
 }
 
-.toast-close:hover {
+.install-dialog-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.install-dialog-file-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.install-dialog-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.install-dialog-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.install-dialog-close {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.install-dialog-close:hover {
+  border-color: var(--border-strong);
   background-color: var(--bg-surface-elevated);
   color: var(--text-primary);
 }
 
-.toast-fallback {
-  margin-block-start: 10px;
-  padding-block-start: 10px;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.78rem;
+.install-modal-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-modal-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.install-modal-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 1px;
+}
+
+.install-modal-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.install-modal-step-title {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.install-modal-step-desc {
+  font-size: 0.825rem;
   color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.install-modal-step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.install-modal-step-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.install-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-start: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.install-dialog-retry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.install-dialog-done {
+  min-block-size: 40px;
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: var(--accent-on);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease;
+}
+
+.install-dialog-done:hover {
+  background-color: var(--accent-hover);
+}
+
+.install-dialog-done:active {
+  background-color: var(--accent-active);
 }
