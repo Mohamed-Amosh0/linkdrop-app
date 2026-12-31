@@ -149,6 +149,7 @@
       ],
 
       /* Footer & Toast */
+      adLabel: 'إعلان',
       footerNote: 'تطبيق أندرويد مجاني وخالٍ من الإعلانات يعمل مباشرة على جهازك.',
       footerReleases: 'آخر التحديثات',
       toastTitle: 'بدأ تحميل LinkDrop',
@@ -283,6 +284,7 @@
       ],
 
       /* Footer & Toast */
+      adLabel: 'Advertisement',
       footerNote: 'Free, ad-free Android app running directly on your device.',
       footerReleases: 'Release Notes',
       toastTitle: 'LinkDrop download started',
@@ -533,7 +535,7 @@
         });
       }
 
-      if (typeof versionData.apk_url === 'string' && !map.universal) {
+      if (typeof versionData.apk_url === 'string') {
         const filename = extractApkFilename(versionData.apk_url);
         if (filename) {
           map.universal = { filename, href: `./${filename}` };
@@ -541,21 +543,22 @@
       }
     }
 
+    if (!map.universal) {
+      map.universal = { ...DEFAULT_APK_MAP.universal };
+    }
+
     return Object.keys(map).length > 0 ? map : { ...DEFAULT_APK_MAP };
   }
 
   function getPrimaryArch() {
-    if (state.apkMap[state.detectedArch]) return state.detectedArch;
-    if (state.apkMap['arm64-v8a']) return 'arm64-v8a';
-    if (state.apkMap.universal) return 'universal';
-    const keys = Object.keys(state.apkMap);
-    return keys[0] || 'arm64-v8a';
+    // Always default the main download button to the universal APK (data.apk_url / app-release.apk)
+    return 'universal';
   }
 
   function getApkEntry(arch) {
     if (arch && state.apkMap[arch]) return state.apkMap[arch];
     const primary = getPrimaryArch();
-    return state.apkMap[primary] || DEFAULT_APK_MAP['arm64-v8a'];
+    return state.apkMap[primary] || DEFAULT_APK_MAP.universal;
   }
 
   function getOrderedArchKeys() {
@@ -764,6 +767,14 @@
       setText(`install-desc-${idx}`, step.desc);
     });
 
+    // Ad slot captions & landmarks
+    document.querySelectorAll('[data-ad-label]').forEach((el) => {
+      el.textContent = t.adLabel;
+    });
+    document.querySelectorAll('.ad-slot-section').forEach((el) => {
+      el.setAttribute('aria-label', t.adLabel);
+    });
+
     // Footer & Toast
     setText('footer-note', t.footerNote);
     setText('footer-releases-link', t.footerReleases);
@@ -784,7 +795,7 @@
     setText('footer-version', `v${v}`);
     setText('whats-new-title', t.whatsNewTitle(v));
 
-    // Primary button targets detected architecture (defaulting to arm64-v8a) from version.json
+    // Primary button defaults to the universal APK (data.apk_url / app-release.apk)
     const primaryArch = getPrimaryArch();
     const primaryEntry = getApkEntry(primaryArch);
     const primaryBtn = document.getElementById('primary-download-btn');
@@ -806,6 +817,8 @@
     if (!abiList) return;
     abiList.textContent = '';
 
+    const detectedBadgeArch = state.apkMap[state.detectedArch] ? state.detectedArch : primaryArch;
+
     getOrderedArchKeys().forEach((arch) => {
       const entry = state.apkMap[arch];
       if (!entry) return;
@@ -826,7 +839,7 @@
       codeSpan.textContent = meta.label || arch;
       nameRow.appendChild(codeSpan);
 
-      if (arch === primaryArch) {
+      if (arch === detectedBadgeArch) {
         const rec = document.createElement('span');
         rec.className = 'abi-recommended';
         rec.textContent = t.abiRecommended;

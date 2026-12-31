@@ -1340,6 +1340,80 @@ html[lang="ar"] .hero-title {
 }
 
 /* ==========================================================================
+   Non-Intrusive Responsive Ad Slots (Auto-collapse when empty)
+   ========================================================================== */
+.ad-slot-section {
+  padding-block: 16px;
+}
+
+.ad-slot-section--footer {
+  padding-block: 0 32px;
+}
+
+.ad-slot-shell {
+  width: 100%;
+  max-width: 970px;
+  margin-inline: auto;
+  padding: 12px 16px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ad-slot-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.2;
+  user-select: none;
+}
+
+html[lang="ar"] .ad-slot-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.72rem;
+}
+
+.ad-slot-body {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ad-slot-body > * {
+  max-width: 100%;
+}
+
+/* Collapse cleanly until an ad script or creative is pasted inside */
+.ad-slot-body:empty {
+  min-height: 0;
+  padding: 0;
+}
+
+.ad-slot-section:has(.ad-slot-body:empty) {
+  display: none;
+  padding-block: 0;
+  margin: 0;
+  min-height: 0;
+}
+
+.ad-slot-section:has(.ad-slot-body:empty) .ad-slot-shell {
+  display: none;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .site-footer {

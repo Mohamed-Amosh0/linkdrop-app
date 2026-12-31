@@ -12,23 +12,24 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2316181D'/%3E%3Crect x='26.7' y='21.8' width='46.6' height='21' rx='10.5' fill='none' stroke='%234E9F8B' stroke-width='6.6'/%3E%3Cpath d='M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z' fill='%2316181D' stroke='%2316181D' stroke-width='5.6' stroke-linejoin='miter'/%3E%3Cpath d='M50 33.9 L63.93 57.93 A16.1 16.1 0 1 1 36.07 57.93 Z' fill='%234E9F8B'/%3E%3Cpath d='M50 57.2v15.8m-6.8-6.8L50 73l6.8-6.8' fill='none' stroke='%2316181D' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 
-  <!-- Open Graph (Preserved) -->
+  <!-- Canonical & Open Graph -->
+  <link rel="canonical" href="https://linkdrop-dl.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LinkDrop">
-  <meta property="og:url" content="https://mohamed-amosh0.github.io/linkdrop-app/">
+  <meta property="og:url" content="https://linkdrop-dl.vercel.app/">
   <meta property="og:title" content="LinkDrop — حمّل الفيديوهات والصوتيات بهدوء وبدون إعلانات">
   <meta property="og:description" content="تطبيق أندرويد مجاني وخفيف لحفظ الفيديوهات والصوتيات مباشرة على هاتفك بدون إعلانات، مع خزنة سرية بالبصمة وتشغيل بدون إنترنت.">
-  <meta property="og:image" content="https://mohamed-amosh0.github.io/linkdrop-app/og-image.png">
+  <meta property="og:image" content="https://linkdrop-dl.vercel.app/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="LinkDrop — مجاني وبدون إعلانات على أندرويد">
 
-  <!-- Twitter / X Card (Preserved) -->
+  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LinkDrop — حمّل الفيديوهات والصوتيات بهدوء وبدون إعلانات">
   <meta name="twitter:description" content="تطبيق أندرويد مجاني وخفيف لحفظ الفيديوهات والصوتيات مباشرة على هاتفك بدون إعلانات، مع خزنة سرية بالبصمة وتشغيل بدون إنترنت.">
-  <meta name="twitter:image" content="https://mohamed-amosh0.github.io/linkdrop-app/og-image.png">
+  <meta name="twitter:image" content="https://linkdrop-dl.vercel.app/og-image.png">
 
   <!-- Fonts: IBM Plex Sans Arabic (AR) & Inter (EN) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,8 +133,8 @@
           <div class="download-box">
             <a
               id="primary-download-btn"
-              href="./app-arm64-v8a-release.apk"
-              download="app-arm64-v8a-release.apk"
+              href="./app-release.apk"
+              download="app-release.apk"
               class="primary-download-btn"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -396,6 +397,16 @@
       </div>
     </section>
 
+    <!-- Ad Slot 1: Responsive Banner / Native (Between Features & What's New) -->
+    <aside class="ad-slot-section" aria-label="إعلان" data-ad-slot="mid-page">
+      <div class="container">
+        <div class="ad-slot-shell">
+          <span class="ad-slot-label" data-ad-label>إعلان</span>
+          <div id="ad-slot-mid" class="ad-slot-body"><!-- Paste responsive banner or native ad script here --></div>
+        </div>
+      </div>
+    </aside>
+
     <!-- Automated Bilingual What's New & Version History -->
     <section id="whats-new" class="section whats-new-section">
       <div class="container">
@@ -481,6 +492,16 @@
         </ol>
       </div>
     </section>
+
+    <!-- Ad Slot 2: Responsive Native / Display (Above Footer) -->
+    <aside class="ad-slot-section ad-slot-section--footer" aria-label="إعلان" data-ad-slot="pre-footer">
+      <div class="container">
+        <div class="ad-slot-shell">
+          <span class="ad-slot-label" data-ad-label>إعلان</span>
+          <div id="ad-slot-footer" class="ad-slot-body"><!-- Paste responsive native or display ad script here --></div>
+        </div>
+      </div>
+    </aside>
   </main>
 
   <!-- Footer -->
@@ -522,7 +543,7 @@
     </div>
     <p class="toast-fallback">
       <span id="toast-mirror-prompt">لم يبدأ التحميل؟</span>
-      <a id="toast-mirror-link" href="./app-arm64-v8a-release.apk" download="app-arm64-v8a-release.apk" class="inline-link">استخدم الرابط الاحتياطي المباشر</a>
+      <a id="toast-mirror-link" href="./app-release.apk" download="app-release.apk" class="inline-link">استخدم الرابط الاحتياطي المباشر</a>
     </p>
   </aside>
 
