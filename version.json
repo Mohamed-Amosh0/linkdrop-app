@@ -1,6 +1,8 @@
 {
-  "latest_version": "1.8.2",
-  "version_code": 15,
+  "version": "1.8.3",
+  "latest_version": "1.8.3",
+  "version_code": 17,
+  "download_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
@@ -8,33 +10,29 @@
   },
   "features": {
     "en": [
-      "Reliable background downloads that keep running smoothly even when you switch apps or lock your screen, with live progress and speed in your notification bar.",
-      "Instant switch to the Downloads screen the moment a download starts so you can watch live progress right away.",
-      "Universal Share to LinkDrop support across Instagram, TikTok, Facebook, X, Chrome, and YouTube—even when shared links include captions."
+      "Instant update alerts that notify you as soon as a new version of LinkDrop is ready—even when the app is closed—and take you straight to the update screen when tapped.",
+      "Improved in-app video player with responsive play, pause, 10-second rewind/forward, and seek controls, plus automatic widescreen rotation for landscape videos."
     ],
     "ar": [
-      "تنزيلات موثوقة في الخلفية تستمر بسلاسة حتى عند التبديل بين التطبيقات أو قفل الشاشة، مع عرض التقدم والسرعة مباشرة في الإشعارات.",
-      "الانتقال التلقائي والفوري إلى شاشة التنزيلات بمجرد بدء أي تنزيل لمتابعة التقدم والسرعة مباشرة.",
-      "دعم شامل لميزة المشاركة إلى LinkDrop من إنستغرام وتيك توك وفيسبوك وإكس وكروم ويوتيوب، حتى مع النصوص المرفقة بالروابط."
+      "إشعارات فورية للتحديثات تصلك فور توفر إصدار جديد من LinkDrop حتى عندما يكون التطبيق مغلقاً، وتأخذك مباشرة إلى شاشة التحديث عند الضغط عليها.",
+      "تحسين مشغل الفيديو داخل التطبيق مع أزرار سريعة للتشغيل والإيقاف والتقديم والترجيع 10 ثوانٍ وشريط تقديم سلس، مع تدوير تلقائي بملء الشاشة للفيديوهات العريضة."
     ]
   },
   "fixes": {
     "en": [
-      "Fixed the in-app updater so it always detects your current installed version accurately and never shows outdated update prompts.",
-      "Automatically cleans up old downloaded installer files once you are already on the latest version.",
-      "Preserved smooth stutter-free YouTube video playback, Instagram photo-with-music video exports, and the clean dark launch screen."
+      "Fixed duplicate download notifications so every download now shows a single clean progress notification and one final completion alert.",
+      "Improved update installation reliability so new LinkDrop updates install smoothly on all Android phones."
     ],
     "ar": [
-      "إصلاح فحص التحديثات داخل التطبيق ليتعرف دائماً على الإصدار المثبت بدقة ولا يعرض إشعارات تحديث قديمة.",
-      "حذف ملفات التحديث السابقة تلقائياً فور تثبيت أحدث إصدار.",
-      "الحفاظ على التشغيل السلس لفيديوهات يوتيوب بدون تقطيع، وتصدير صور إنستغرام مع الموسيقى كفيديو، وشاشة البداية الداكنة الأنيقة."
+      "إصلاح تكرار إشعارات التنزيل بحيث يظهر إشعار واحد فقط لمتابعة التقدم وإشعار واحد عند اكتمال التنزيل.",
+      "تحسين موثوقية تثبيت التحديثات لضمان تثبيت إصدارات LinkDrop الجديدة بسلاسة على جميع هواتف أندرويد."
     ]
   },
   "release_notes": {
-    "en": "• Reliable background downloads with live progress notifications when you switch apps or lock your screen.\n• Instant auto-switch to the Downloads tab as soon as a download starts.\n• Universal Share to LinkDrop across Instagram, TikTok, Facebook, X, Chrome, and YouTube.\n• Fixed in-app update version detection and automatic cleanup of old update files.",
-    "ar": "• تنزيلات موثوقة في الخلفية مع إشعارات تقدم مباشرة حتى عند الخروج من التطبيق أو قفل الشاشة.\n• انتقال فوري تلقائي إلى تبويب التنزيلات فور بدء التنزيل.\n• دعم شامل للمشاركة إلى LinkDrop من إنستغرام وتيك توك وفيسبوك وإكس وكروم ويوتيوب.\n• إصلاح اكتشاف الإصدار الحالي في التحديثات وحذف ملفات التحديث القديمة تلقائياً."
+    "en": "• Instant update alerts even when LinkDrop is closed—tap to update right away.\n• Fixed duplicate download notifications so each download shows one clean notification.\n• Upgraded the in-app video player with responsive controls, 10-second skip buttons, and automatic landscape fullscreen rotation.\n• Smoother and more reliable in-app update installation on all Android phones.",
+    "ar": "• إشعارات فورية للتحديثات حتى عند إغلاق التطبيق—اضغط للتحديث مباشرة.\n• إصلاح تكرار إشعارات التنزيل لعرض إشعار واحد فقط لكل تنزيل.\n• تطوير مشغل الفيديو داخل التطبيق بأزرار استجابة سريعة، وتقديم/ترجيع 10 ثوانٍ، وتدوير تلقائي بملء الشاشة للفيديوهات العريضة.\n• تثبيت أكثر سلاسة وموثوقية للتحديثات داخل التطبيق على جميع هواتف أندرويد."
   },
-  "release_notes_en": "• Reliable background downloads with live progress notifications when you switch apps or lock your screen.\n• Instant auto-switch to the Downloads tab as soon as a download starts.\n• Universal Share to LinkDrop across Instagram, TikTok, Facebook, X, Chrome, and YouTube.\n• Fixed in-app update version detection and automatic cleanup of old update files.",
-  "release_notes_ar": "• تنزيلات موثوقة في الخلفية مع إشعارات تقدم مباشرة حتى عند الخروج من التطبيق أو قفل الشاشة.\n• انتقال فوري تلقائي إلى تبويب التنزيلات فور بدء التنزيل.\n• دعم شامل للمشاركة إلى LinkDrop من إنستغرام وتيك توك وفيسبوك وإكس وكروم ويوتيوب.\n• إصلاح اكتشاف الإصدار الحالي في التحديثات وحذف ملفات التحديث القديمة تلقائياً.",
+  "release_notes_en": "• Instant update alerts even when LinkDrop is closed—tap to update right away.\n• Fixed duplicate download notifications so each download shows one clean notification.\n• Upgraded the in-app video player with responsive controls, 10-second skip buttons, and automatic landscape fullscreen rotation.\n• Smoother and more reliable in-app update installation on all Android phones.",
+  "release_notes_ar": "• إشعارات فورية للتحديثات حتى عند إغلاق التطبيق—اضغط للتحديث مباشرة.\n• إصلاح تكرار إشعارات التنزيل لعرض إشعار واحد فقط لكل تنزيل.\n• تطوير مشغل الفيديو داخل التطبيق بأزرار استجابة سريعة، وتقديم/ترجيع 10 ثوانٍ، وتدوير تلقائي بملء الشاشة للفيديوهات العريضة.\n• تثبيت أكثر سلاسة وموثوقية للتحديثات داخل التطبيق على جميع هواتف أندرويد.",
   "force_update": false
 }
