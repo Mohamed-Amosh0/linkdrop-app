@@ -1340,7 +1340,7 @@ html[lang="ar"] .hero-title {
 }
 
 /* ==========================================================================
-   Non-Intrusive Responsive Ad Slots (Auto-collapse when empty)
+   Non-Intrusive Responsive Ad Slots
    ========================================================================== */
 .ad-slot-section {
   padding-block: 16px;
@@ -1354,14 +1354,22 @@ html[lang="ar"] .hero-title {
   width: 100%;
   max-width: 970px;
   margin-inline: auto;
-  padding: 12px 16px 16px;
+  padding: 12px 8px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .ad-slot-shell {
+    padding: 12px 16px 16px;
+  }
 }
 
 .ad-slot-label {
@@ -1381,11 +1389,12 @@ html[lang="ar"] .ad-slot-label {
 }
 
 .ad-slot-body {
-  width: 100%;
-  min-height: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
 }
 
@@ -1393,24 +1402,30 @@ html[lang="ar"] .ad-slot-label {
   max-width: 100%;
 }
 
-/* Collapse cleanly until an ad script or creative is pasted inside */
-.ad-slot-body:empty {
-  min-height: 0;
-  padding: 0;
+#ad-slot-mid > div {
+  width: 100%;
+  max-width: 100%;
 }
 
-.ad-slot-section:has(.ad-slot-body:empty) {
-  display: none;
-  padding-block: 0;
-  margin: 0;
-  min-height: 0;
+.ad-slot-body--display {
+  min-height: 250px;
+  direction: ltr;
 }
 
-.ad-slot-section:has(.ad-slot-body:empty) .ad-slot-shell {
-  display: none;
-  min-height: 0;
-  padding: 0;
+.ad-slot-body--display iframe {
+  display: block;
+  max-width: 100%;
   border: 0;
+}
+
+@media (max-width: 359px) {
+  .ad-slot-section--footer .container {
+    padding-inline: 8px;
+  }
+
+  .ad-slot-section--footer .ad-slot-shell {
+    padding-inline: 4px;
+  }
 }
 
 /* ==========================================================================
