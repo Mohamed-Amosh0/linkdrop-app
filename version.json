@@ -1,38 +1,52 @@
 {
-  "version": "1.8.3",
-  "latest_version": "1.8.3",
-  "version_code": 17,
+  "version": "1.8.4",
+  "latest_version": "1.8.4",
+  "version_code": 18,
   "download_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_url": "https://mohamed-amosh0.github.io/linkdrop-app/app-release.apk",
   "apk_urls": {
     "arm64-v8a": "https://mohamed-amosh0.github.io/linkdrop-app/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://mohamed-amosh0.github.io/linkdrop-app/app-armeabi-v7a-release.apk"
   },
+  "sha256": {
+    "universal": "19311d1913bd45ace21f2b3574a0ee5b3ab036063366f6791c5985f3d413cc72",
+    "arm64-v8a": "b5238749c51db8dc9ac36e740ecc3d6a35f9bc6d55dd3fc332d9c59e41e9ac73",
+    "armeabi-v7a": "47ac6f915d0006fe01dc50b3a27846ea415fe82011a2b495d9ca9e3518a68c20"
+  },
   "features": {
     "en": [
-      "Instant update alerts that notify you as soon as a new version of LinkDrop is ready—even when the app is closed—and take you straight to the update screen when tapped.",
-      "Improved in-app video player with responsive play, pause, 10-second rewind/forward, and seek controls, plus automatic widescreen rotation for landscape videos."
+      "New Curated Color Themes with live previews—pick from Emerald & Burgundy, Midnight Gold, Terracotta & Teal, Plum & Sage, or keep your own custom accent color in both Light and Dark mode.",
+      "Much smaller and faster app updates that automatically download the lightest package made for your phone.",
+      "Update alerts now arrive in your chosen app language (English or Arabic) as soon as a new release is ready."
     ],
     "ar": [
-      "إشعارات فورية للتحديثات تصلك فور توفر إصدار جديد من LinkDrop حتى عندما يكون التطبيق مغلقاً، وتأخذك مباشرة إلى شاشة التحديث عند الضغط عليها.",
-      "تحسين مشغل الفيديو داخل التطبيق مع أزرار سريعة للتشغيل والإيقاف والتقديم والترجيع 10 ثوانٍ وشريط تقديم سلس، مع تدوير تلقائي بملء الشاشة للفيديوهات العريضة."
+      "سمات ألوان جديدة ومختارة مع معاينة مباشرة—اختر بين الأخضر مع النبيتي والبيج، الكحلي والذهبي، التركواز والطوبي، البرقوقي والأخضر الهادئ، أو احتفظ بلونك المخصص في الوضعين الفاتح والداكن.",
+      "تحديثات أصغر حجماً وأسرع بكثير يتم تنزيلها تلقائياً بالنسخة الأنسب لهاتفك.",
+      "إشعارات التحديثات أصبحت تصلك بلغة التطبيق التي اخترتها (العربية أو الإنجليزية) فور توفر الإصدار الجديد."
     ]
   },
   "fixes": {
     "en": [
-      "Fixed duplicate download notifications so every download now shows a single clean progress notification and one final completion alert.",
-      "Improved update installation reliability so new LinkDrop updates install smoothly on all Android phones."
+      "Saved photos now go straight into your Pictures gallery, and Android phones no longer ask for unnecessary media permissions.",
+      "Audio downloads now show and save in their true high-quality formats (M4A and WebM), and Wi-Fi Only mode now pauses downloads when you are on mobile data.",
+      "Stronger Private Vault protection requiring your current PIN or fingerprint before changing your PIN, plus faster startup, smoother scrolling, and quicker Instagram link fetching."
     ],
     "ar": [
-      "إصلاح تكرار إشعارات التنزيل بحيث يظهر إشعار واحد فقط لمتابعة التقدم وإشعار واحد عند اكتمال التنزيل.",
-      "تحسين موثوقية تثبيت التحديثات لضمان تثبيت إصدارات LinkDrop الجديدة بسلاسة على جميع هواتف أندرويد."
+      "الصور المحفوظة أصبحت تُحفظ مباشرة في معرض الصور دون طلب أذونات وسائط غير ضرورية على هواتف أندرويد.",
+      "تنزيلات الصوت أصبحت تُعرض وتُحفظ بصيغتها الحقيقية عالية الجودة (M4A و WebM)، وخيار التنزيل عبر Wi-Fi فقط أصبح يعمل بدقة عند استخدام بيانات الهاتف.",
+      "حماية أقوى للخزنة الخاصة مع التحقق من الرمز الحالي أو البصمة قبل تغيير الرمز، إلى جانب فتح أسرع للتطبيق وتمرير أكثر سلاسة وجلب أسرع لروابط إنستغرام."
     ]
   },
   "release_notes": {
-    "en": "• Instant update alerts even when LinkDrop is closed—tap to update right away.\n• Fixed duplicate download notifications so each download shows one clean notification.\n• Upgraded the in-app video player with responsive controls, 10-second skip buttons, and automatic landscape fullscreen rotation.\n• Smoother and more reliable in-app update installation on all Android phones.",
-    "ar": "• إشعارات فورية للتحديثات حتى عند إغلاق التطبيق—اضغط للتحديث مباشرة.\n• إصلاح تكرار إشعارات التنزيل لعرض إشعار واحد فقط لكل تنزيل.\n• تطوير مشغل الفيديو داخل التطبيق بأزرار استجابة سريعة، وتقديم/ترجيع 10 ثوانٍ، وتدوير تلقائي بملء الشاشة للفيديوهات العريضة.\n• تثبيت أكثر سلاسة وموثوقية للتحديثات داخل التطبيق على جميع هواتف أندرويد."
+    "en": "• New Curated Color Themes with live previews in Light & Dark mode (Emerald & Burgundy, Midnight Gold, Terracotta & Teal, Plum & Sage) alongside your custom accent picker.\n• Up to 70% smaller and faster app updates tailored to your phone.\n• Localized update alerts in English or Arabic the moment a new version is live.\n• Accurate M4A and WebM audio saving, proper Pictures gallery saving for photos, working Wi-Fi Only mode, and stronger Private Vault PIN protection.\n• Faster app launch, quicker Instagram fetching, and smoother scrolling.",
+    "ar": "• سمات ألوان جاهزة جديدة مع معاينة مباشرة للوضعين الفاتح والداكن (أخضر مع نبيتي وبيج، كحلي وذهبي، تركواز وطوبي، برقوقي وأخضر هادئ) مع الاحتفاظ باختيار اللون المخصص.\n• تحديثات أصغر حجماً وأسرع بنسبة تصل إلى 70% ومصممة خصيصاً لهاتفك.\n• إشعارات تحديثات باللغة العربية أو الإنجليزية حسب لغتك فور إطلاق الإصدار الجديد.\n• حفظ الصوت بصيغته الحقيقية (M4A و WebM)، وحفظ الصور مباشرة في المعرض، وتفعيل وضع التنزيل عبر Wi-Fi فقط، وحماية أقوى لرمز الخزنة الخاصة.\n• فتح أسرع للتطبيق، وجلب أسرع لروابط إنستغرام، وتمرير أكثر سلاسة."
   },
-  "release_notes_en": "• Instant update alerts even when LinkDrop is closed—tap to update right away.\n• Fixed duplicate download notifications so each download shows one clean notification.\n• Upgraded the in-app video player with responsive controls, 10-second skip buttons, and automatic landscape fullscreen rotation.\n• Smoother and more reliable in-app update installation on all Android phones.",
-  "release_notes_ar": "• إشعارات فورية للتحديثات حتى عند إغلاق التطبيق—اضغط للتحديث مباشرة.\n• إصلاح تكرار إشعارات التنزيل لعرض إشعار واحد فقط لكل تنزيل.\n• تطوير مشغل الفيديو داخل التطبيق بأزرار استجابة سريعة، وتقديم/ترجيع 10 ثوانٍ، وتدوير تلقائي بملء الشاشة للفيديوهات العريضة.\n• تثبيت أكثر سلاسة وموثوقية للتحديثات داخل التطبيق على جميع هواتف أندرويد.",
-  "force_update": false
+  "release_notes_en": "• New Curated Color Themes with live previews in Light & Dark mode (Emerald & Burgundy, Midnight Gold, Terracotta & Teal, Plum & Sage) alongside your custom accent picker.\n• Up to 70% smaller and faster app updates tailored to your phone.\n• Localized update alerts in English or Arabic the moment a new version is live.\n• Accurate M4A and WebM audio saving, proper Pictures gallery saving for photos, working Wi-Fi Only mode, and stronger Private Vault PIN protection.\n• Faster app launch, quicker Instagram fetching, and smoother scrolling.",
+  "release_notes_ar": "• سمات ألوان جاهزة جديدة مع معاينة مباشرة للوضعين الفاتح والداكن (أخضر مع نبيتي وبيج، كحلي وذهبي، تركواز وطوبي، برقوقي وأخضر هادئ) مع الاحتفاظ باختيار اللون المخصص.\n• تحديثات أصغر حجماً وأسرع بنسبة تصل إلى 70% ومصممة خصيصاً لهاتفك.\n• إشعارات تحديثات باللغة العربية أو الإنجليزية حسب لغتك فور إطلاق الإصدار الجديد.\n• حفظ الصوت بصيغته الحقيقية (M4A و WebM)، وحفظ الصور مباشرة في المعرض، وتفعيل وضع التنزيل عبر Wi-Fi فقط، وحماية أقوى لرمز الخزنة الخاصة.\n• فتح أسرع للتطبيق، وجلب أسرع لروابط إنستغرام، وتمرير أكثر سلاسة.",
+  "force_update": false,
+  "download_sha256": "19311d1913bd45ace21f2b3574a0ee5b3ab036063366f6791c5985f3d413cc72",
+  "apk_sha256": {
+    "arm64-v8a": "b5238749c51db8dc9ac36e740ecc3d6a35f9bc6d55dd3fc332d9c59e41e9ac73",
+    "armeabi-v7a": "47ac6f915d0006fe01dc50b3a27846ea415fe82011a2b495d9ca9e3518a68c20"
+  }
 }
